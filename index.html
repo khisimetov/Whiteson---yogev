@@ -244,6 +244,241 @@
       cursor: pointer;
     }
 
+    /* Projects module */
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .view-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .primary-btn {
+      border: none;
+      background: #1c1917;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proj-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proj-item:active { transform: scale(0.99); }
+
+    .proj-item-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .proj-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .proj-stats {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .proj-pct {
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--card-blue);
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .proj-count-sm {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Project Detail */
+    .detail-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border-radius: 12px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-link {
+      color: #2563eb;
+      text-decoration: none;
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1c1917;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .sub-section {
+      margin-top: 16px;
+    }
+
+    .job-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .job-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .job-badge {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Form modal / sheet */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .form-card.open { display: block; }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -326,11 +561,11 @@
             </div>
             <div>
               <p class="card-title" data-i18n="projects">פרויקטים</p>
-              <p class="card-sub" data-i18n="projects_sub">פרויקטים ועבודות פעילות</p>
+              <p class="card-sub" id="home-projects-sub">0 פרויקטים · 0 עבודות</p>
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">2</span>
+            <span class="badge" id="home-projects-badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
@@ -346,7 +581,7 @@
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">4</span>
+            <span class="badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
@@ -362,7 +597,7 @@
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">5</span>
+            <span class="badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
@@ -378,7 +613,7 @@
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">2</span>
+            <span class="badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
@@ -394,7 +629,7 @@
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">4</span>
+            <span class="badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
@@ -410,27 +645,108 @@
             </div>
           </div>
           <div class="card-meta">
-            <span class="badge">1</span>
+            <span class="badge">0</span>
             <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- SUB VIEWS (placeholders ready for step-by-step modules) -->
+    <!-- PROJECTS LIST VIEW -->
     <section id="view-projects" class="view">
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+      <div class="view-header">
+        <div>
+          <h2 data-i18n="projects">פרויקטים</h2>
+          <span id="projects-count-label" style="font-size:12px;color:var(--muted);">0 פרויקטים</span>
+        </div>
+        <button class="primary-btn" id="btn-show-add-project" data-i18n="add_project">+ הוסף פרויקט</button>
+      </div>
+
+      <div id="add-project-form" class="form-card">
+        <div class="form-group">
+          <label for="inp-proj-name" data-i18n="proj_name_label">שם הפרויקט *</label>
+          <input type="text" id="inp-proj-name" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-proj-address" data-i18n="proj_address_label">כתובת</label>
+          <input type="text" id="inp-proj-address" />
+        </div>
+        <div class="form-group">
+          <label for="inp-proj-notes" data-i18n="proj_notes_label">הערות</label>
+          <textarea id="inp-proj-notes"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="inp-proj-dropbox" data-i18n="proj_dropbox_label">קישור ל-Dropbox</label>
+          <input type="url" id="inp-proj-dropbox" placeholder="https://www.dropbox.com/..." dir="ltr" />
+        </div>
+        <div class="form-actions">
+          <button class="primary-btn" id="btn-save-project" data-i18n="save">שמור</button>
+          <button class="secondary-btn" id="btn-cancel-project" data-i18n="cancel">ביטול</button>
+        </div>
+      </div>
+
+      <div id="projects-list" class="list-stack"></div>
+    </section>
+
+    <!-- PROJECT DETAIL VIEW -->
+    <section id="view-project-detail" class="view">
+      <button class="back-btn" id="btn-back-to-projects" data-i18n="back_projects">חזרה לפרויקטים</button>
       <div class="section-box">
-        <h2 data-i18n="projects">פרויקטים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף לכאן את רשימת הפרויקטים והשלבים 1–7.</p>
+        <h2 id="detail-proj-name"></h2>
+        <div class="detail-meta">
+          <div class="detail-row" id="detail-address-wrap">
+            <span class="detail-label" data-i18n="proj_address_label">כתובת</span>
+            <span id="detail-proj-address"></span>
+          </div>
+          <div class="detail-row" id="detail-notes-wrap">
+            <span class="detail-label" data-i18n="proj_notes_label">הערות</span>
+            <span id="detail-proj-notes"></span>
+          </div>
+          <div class="detail-row" id="detail-dropbox-wrap">
+            <span class="detail-label" data-i18n="proj_dropbox_label">קישור ל-Dropbox</span>
+            <a id="detail-proj-dropbox" class="detail-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="detail-jobs-count">0 עבודות</span>
+            <span id="detail-jobs-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="detail-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <div class="view-header">
+          <h2 style="font-size:17px;" data-i18n="jobs_list_title">עבודות בפרויקט</h2>
+          <button class="primary-btn" id="btn-show-add-job" data-i18n="add_job">+ הוסף עבודה</button>
+        </div>
+
+        <div id="add-job-form" class="form-card">
+          <div class="form-group">
+            <label for="inp-job-name" data-i18n="job_name_label">שם העבודה *</label>
+            <input type="text" id="inp-job-name" required />
+          </div>
+          <div class="form-actions">
+            <button class="primary-btn" id="btn-save-job" data-i18n="save">שמור</button>
+            <button class="secondary-btn" id="btn-cancel-job" data-i18n="cancel">ביטול</button>
+          </div>
+        </div>
+
+        <div id="detail-jobs-list" class="list-stack"></div>
       </div>
     </section>
 
+    <!-- OTHER SUB VIEWS -->
     <section id="view-calendar" class="view">
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="nav_calendar">יומן</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף לכאן את היומן השבועי.</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
 
@@ -438,7 +754,7 @@
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="colors">ריכוז צבעים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף לכאן את ריכוז קודי הצבע.</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
 
@@ -446,7 +762,7 @@
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="addresses">כתובות</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף לכאן כתובות הגעה וקישורים.</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
 
@@ -454,7 +770,7 @@
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="workers">עובדים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. זה המסך הראשון שנרחיב עכשיו (כרטיסיות עובדים, 6 תפקידים).</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
 
@@ -462,7 +778,7 @@
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="reports">דיווחי עובדים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף לכאן דיווחים יומיים.</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
 
@@ -470,7 +786,7 @@
       <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
       <div class="section-box">
         <h2 data-i18n="nav_backup">גיבוי</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. כאן יהיה ייצוא וייבוא נתונים וחיבור ל-Dropbox.</p>
+        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
       </div>
     </section>
   </div>
@@ -502,10 +818,25 @@
   </nav>
 
   <script>
+    const STORAGE_KEY = "wy_projects_v1";
+    let currentLang = "he";
+    let currentProjectId = null;
+
+    let projects = [];
+    try {
+      projects = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (e) {
+      projects = [];
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
     const dict = {
       he: {
         dir: "rtl",
-        projects: "פרויקטים", projects_sub: "פרויקטים ועבודות פעילות",
+        projects: "פרויקטים",
         weekly: "לוח שבועי", weekly_sub: "תכנון שבועי של העבודות",
         colors: "ריכוז צבעים", colors_sub: "קודי צבע לפי פרויקטים ועבודות",
         addresses: "כתובות", addresses_sub: "כתובות הגעה לפרויקטים",
@@ -514,11 +845,26 @@
         nav_home: "ראשי", nav_projects: "פרויקטים", nav_calendar: "יומן",
         nav_colors: "ריכוז צבעים", nav_backup: "גיבוי",
         back: "חזרה לראשי",
-        ready_msg: "הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה."
+        back_projects: "חזרה לפרויקטים",
+        ready_msg: "הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.",
+        add_project: "+ הוסף פרויקט",
+        proj_name_label: "שם הפרויקט *",
+        proj_address_label: "כתובת",
+        proj_notes_label: "הערות",
+        proj_dropbox_label: "קישור ל-Dropbox",
+        save: "שמור",
+        cancel: "ביטול",
+        empty_projects: "עדיין אין פרויקטים. לחץ על «הוסף פרויקט» כדי להתחיל.",
+        jobs_list_title: "עבודות בפרויקט",
+        add_job: "+ הוסף עבודה",
+        job_name_label: "שם העבודה *",
+        empty_jobs: "אין עדיין עבודות בפרויקט הזה.",
+        w_projects: "פרויקטים",
+        w_jobs: "עבודות"
       },
       ru: {
         dir: "ltr",
-        projects: "Проекты", projects_sub: "Активные проекты и работы",
+        projects: "Проекты",
         weekly: "Недельный план", weekly_sub: "Планирование работ на неделю",
         colors: "Сводка красок", colors_sub: "Коды красок по проектам",
         addresses: "Адреса", addresses_sub: "Адреса объектов",
@@ -527,11 +873,26 @@
         nav_home: "Главная", nav_projects: "Проекты", nav_calendar: "Календарь",
         nav_colors: "Краски", nav_backup: "Бэкап",
         back: "На главную",
-        ready_msg: "База готова. Следующим шагом наполним этот экран."
+        back_projects: "К проектам",
+        ready_msg: "База готова. Следующим шагом наполним этот экран.",
+        add_project: "+ Добавить проект",
+        proj_name_label: "Название проекта *",
+        proj_address_label: "Адрес",
+        proj_notes_label: "Заметки",
+        proj_dropbox_label: "Ссылка на Dropbox",
+        save: "Сохранить",
+        cancel: "Отмена",
+        empty_projects: "Проектов пока нет. Нажми «Добавить проект», чтобы создать первый.",
+        jobs_list_title: "Работы в проекте",
+        add_job: "+ Добавить работу",
+        job_name_label: "Название работы *",
+        empty_jobs: "В этом проекте пока нет работ.",
+        w_projects: "проектов",
+        w_jobs: "работ"
       },
       en: {
         dir: "ltr",
-        projects: "Projects", projects_sub: "Active projects and jobs",
+        projects: "Projects",
         weekly: "Weekly Plan", weekly_sub: "Weekly job scheduling",
         colors: "Color Summary", colors_sub: "Paint codes by project",
         addresses: "Addresses", addresses_sub: "Job site locations",
@@ -540,21 +901,173 @@
         nav_home: "Home", nav_projects: "Projects", nav_calendar: "Calendar",
         nav_colors: "Colors", nav_backup: "Backup",
         back: "Back to Home",
-        ready_msg: "Base is ready. Next we will build this screen."
+        back_projects: "Back to Projects",
+        ready_msg: "Base is ready. Next we will build this screen.",
+        add_project: "+ Add Project",
+        proj_name_label: "Project Name *",
+        proj_address_label: "Address",
+        proj_notes_label: "Notes",
+        proj_dropbox_label: "Dropbox Link",
+        save: "Save",
+        cancel: "Cancel",
+        empty_projects: "No projects yet. Tap Add Project to start.",
+        jobs_list_title: "Jobs in Project",
+        add_job: "+ Add Job",
+        job_name_label: "Job Name *",
+        empty_jobs: "No jobs in this project yet.",
+        w_projects: "projects",
+        w_jobs: "jobs"
       }
     };
 
+    function getProjectProgress(proj) {
+      const jobs = proj.jobs || [];
+      if (jobs.length === 0) return 0;
+      const sum = jobs.reduce((acc, j) => acc + (Number(j.progress) || 0), 0);
+      return Math.round(sum / jobs.length);
+    }
+
+    function updateCounters() {
+      const t = dict[currentLang];
+      const totalProjects = projects.length;
+      const totalJobs = projects.reduce((acc, p) => acc + ((p.jobs || []).length), 0);
+
+      document.getElementById("home-projects-badge").textContent = totalProjects;
+      document.getElementById("home-projects-sub").textContent =
+        `${totalProjects} ${t.w_projects} · ${totalJobs} ${t.w_jobs}`;
+      document.getElementById("projects-count-label").textContent =
+        `${totalProjects} ${t.w_projects} · ${totalJobs} ${t.w_jobs}`;
+    }
+
+    function renderProjects() {
+      updateCounters();
+      const t = dict[currentLang];
+      const list = document.getElementById("projects-list");
+      list.innerHTML = "";
+
+      if (projects.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.empty_projects;
+        list.appendChild(empty);
+        return;
+      }
+
+      projects.forEach(p => {
+        const jobsCount = (p.jobs || []).length;
+        const pct = getProjectProgress(p);
+
+        const el = document.createElement("div");
+        el.className = "proj-item";
+        el.innerHTML = `
+          <div>
+            <p class="proj-item-title">${escapeHtml(p.name)}</p>
+            ${p.address ? `<p class="proj-item-sub">${escapeHtml(p.address)}</p>` : ""}
+          </div>
+          <div class="proj-stats">
+            <span class="proj-pct">${pct}%</span>
+            <span class="proj-count-sm">${jobsCount} ${t.w_jobs}</span>
+          </div>
+        `;
+        el.addEventListener("click", () => openProjectDetail(p.id));
+        list.appendChild(el);
+      });
+    }
+
+    function openProjectDetail(id) {
+      currentProjectId = id;
+      renderProjectDetail();
+      openView("project-detail");
+    }
+
+    function renderProjectDetail() {
+      const t = dict[currentLang];
+      const proj = projects.find(p => p.id === currentProjectId);
+      if (!proj) {
+        openView("projects");
+        return;
+      }
+
+      document.getElementById("detail-proj-name").textContent = proj.name;
+
+      const addrWrap = document.getElementById("detail-address-wrap");
+      if (proj.address) {
+        addrWrap.style.display = "flex";
+        document.getElementById("detail-proj-address").textContent = proj.address;
+      } else {
+        addrWrap.style.display = "none";
+      }
+
+      const notesWrap = document.getElementById("detail-notes-wrap");
+      if (proj.notes) {
+        notesWrap.style.display = "flex";
+        document.getElementById("detail-proj-notes").textContent = proj.notes;
+      } else {
+        notesWrap.style.display = "none";
+      }
+
+      const dbWrap = document.getElementById("detail-dropbox-wrap");
+      if (proj.dropbox) {
+        dbWrap.style.display = "flex";
+        const link = document.getElementById("detail-proj-dropbox");
+        link.href = proj.dropbox;
+        link.textContent = proj.dropbox;
+      } else {
+        dbWrap.style.display = "none";
+      }
+
+      const jobs = proj.jobs || [];
+      const pct = getProjectProgress(proj);
+      document.getElementById("detail-jobs-count").textContent = `${jobs.length} ${t.w_jobs}`;
+      document.getElementById("detail-jobs-pct").textContent = `${pct}%`;
+      document.getElementById("detail-progress-fill").style.width = `${pct}%`;
+
+      const jobsList = document.getElementById("detail-jobs-list");
+      jobsList.innerHTML = "";
+
+      if (jobs.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.empty_jobs;
+        jobsList.appendChild(empty);
+        return;
+      }
+
+      jobs.forEach(j => {
+        const item = document.createElement("div");
+        item.className = "job-item";
+        item.innerHTML = `
+          <p class="job-title">${escapeHtml(j.name)}</p>
+          <span class="job-badge">${Number(j.progress) || 0}%</span>
+        `;
+        jobsList.appendChild(item);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function setLang(lang) {
-      const t = dict[lang] || dict.he;
-      document.documentElement.lang = lang;
+      currentLang = dict[lang] ? lang : "he";
+      const t = dict[currentLang];
+      document.documentElement.lang = currentLang;
       document.documentElement.dir = t.dir;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
         if (t[key]) el.textContent = t[key];
       });
       document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
+      renderProjects();
+      if (document.getElementById("view-project-detail").classList.contains("active")) {
+        renderProjectDetail();
+      }
     }
 
     function openView(name) {
@@ -562,20 +1075,92 @@
       const target = document.getElementById("view-" + name);
       if (target) target.classList.add("active");
       document.querySelectorAll(".nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.open === name);
+        const isProjectsNav = btn.dataset.open === "projects" && name === "project-detail";
+        btn.classList.toggle("active", btn.dataset.open === name || isProjectsNav);
       });
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+
+    // Add Project form
+    const addProjectForm = document.getElementById("add-project-form");
+    document.getElementById("btn-show-add-project").addEventListener("click", () => {
+      addProjectForm.classList.toggle("open");
+    });
+    document.getElementById("btn-cancel-project").addEventListener("click", () => {
+      addProjectForm.classList.remove("open");
+    });
+    document.getElementById("btn-save-project").addEventListener("click", () => {
+      const name = document.getElementById("inp-proj-name").value.trim();
+      if (!name) return;
+      const address = document.getElementById("inp-proj-address").value.trim();
+      const notes = document.getElementById("inp-proj-notes").value.trim();
+      const dropbox = document.getElementById("inp-proj-dropbox").value.trim();
+
+      projects.push({
+        id: Date.now().toString(),
+        name,
+        address,
+        notes,
+        dropbox,
+        jobs: []
+      });
+      saveData();
+
+      document.getElementById("inp-proj-name").value = "";
+      document.getElementById("inp-proj-address").value = "";
+      document.getElementById("inp-proj-notes").value = "";
+      document.getElementById("inp-proj-dropbox").value = "";
+      addProjectForm.classList.remove("open");
+      renderProjects();
+    });
+
+    // Add Job form
+    const addJobForm = document.getElementById("add-job-form");
+    document.getElementById("btn-show-add-job").addEventListener("click", () => {
+      addJobForm.classList.toggle("open");
+    });
+    document.getElementById("btn-cancel-job").addEventListener("click", () => {
+      addJobForm.classList.remove("open");
+    });
+    document.getElementById("btn-save-job").addEventListener("click", () => {
+      const name = document.getElementById("inp-job-name").value.trim();
+      if (!name) return;
+      const proj = projects.find(p => p.id === currentProjectId);
+      if (!proj) return;
+      proj.jobs = proj.jobs || [];
+      proj.jobs.push({
+        id: Date.now().toString(),
+        name,
+        progress: 0
+      });
+      saveData();
+      document.getElementById("inp-job-name").value = "";
+      addJobForm.classList.remove("open");
+      renderProjectDetail();
+      renderProjects();
+    });
+
+    document.getElementById("btn-back-to-projects").addEventListener("click", () => {
+      addJobForm.classList.remove("open");
+      openView("projects");
+      renderProjects();
+    });
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
     document.querySelectorAll("[data-open]").forEach(el => {
-      el.addEventListener("click", () => openView(el.dataset.open));
+      el.addEventListener("click", () => {
+        if (el.dataset.open === "projects") renderProjects();
+        openView(el.dataset.open);
+      });
     });
     document.querySelectorAll("[data-back]").forEach(el => {
       el.addEventListener("click", () => openView(el.dataset.back));
     });
+
+    // Initial render
+    renderProjects();
   </script>
 </body>
 </html>
