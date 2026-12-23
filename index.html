@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f5f3ef" />
-  <title>Whiteson Yogev — ניהול אתרים</title>
+  <title>Whiteson Yogev — ניהול אתרים v20</title>
   <style>
     :root {
       --bg: #f5f3ef;
@@ -18,6 +18,16 @@
       --card-green: #eaf4e7;
       --card-sand: #f4ebe1;
       --card-rose: #faeaea;
+      --today-bg: #dff2e1;
+      --today-border: #3a8f4d;
+      --weekend-bg: #f7f4ee;
+      --holiday-bg: #fdf1e6;
+      --holiday-text: #a14d12;
+      --stage-done-bg: #f0f7f2;
+      --stage-done-border: #86c198;
+      --stage-cur-bg: #f6f2fc;
+      --stage-cur-border: #c4b5fd;
+      --stage-todo-bg: #f1f0ee;
       --radius: 18px;
       --nav-h: 66px;
     }
@@ -29,59 +39,32 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(var(--nav-h) + 20px);
+      padding-bottom: calc(var(--nav-h) + 28px);
     }
 
     .app {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
       padding: 14px 16px 24px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 2px 16px;
+      padding: 8px 2px 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
+      margin-bottom: 14px;
       gap: 10px;
     }
 
-    .logo-w {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-text h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.15; }
+    .brand-text p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
 
-    .brand-text h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      line-height: 1.15;
-    }
-
-    .brand-text p {
-      margin: 2px 0 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Language switcher */
     .lang-switch {
       display: inline-flex;
-      background: #ffffff;
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
@@ -89,7 +72,6 @@
       direction: ltr;
       flex-shrink: 0;
     }
-
     .lang-btn {
       border: none;
       background: transparent;
@@ -99,34 +81,20 @@
       padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.15s;
     }
+    .lang-btn.active { background: #1c1917; color: #fff; }
 
-    .lang-btn.active {
-      background: #1c1917;
-      color: #ffffff;
-    }
-
-    /* Home cards */
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .cards { display: flex; flex-direction: column; gap: 10px; }
     .card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 16px;
+      padding: 14px 16px;
       border-radius: var(--radius);
-      border: 1px solid rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0,0,0,0.04);
       cursor: pointer;
-      transition: transform 0.12s ease;
     }
-
     .card:active { transform: scale(0.985); }
-
     .card-blue { background: var(--card-blue); }
     .card-purple { background: var(--card-purple); }
     .card-amber { background: var(--card-amber); }
@@ -134,922 +102,1538 @@
     .card-sand { background: var(--card-sand); }
     .card-rose { background: var(--card-rose); }
 
-    .card-main {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .card-main { display: flex; align-items: center; gap: 12px; }
     .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      width: 50px; height: 50px; border-radius: 15px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .icon-box svg {
-      width: 22px;
-      height: 22px;
-      stroke: #1c1917;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 3px 0 0;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .icon-box svg { width: 26px; height: 26px; stroke: #1c1917; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+    .card-meta { display: flex; align-items: center; gap: 8px; }
     .badge {
-      min-width: 26px;
-      height: 26px;
-      padding: 0 8px;
-      border-radius: 999px;
-      background: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px;
+      background: #fff; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .chev { width: 16px; height: 16px; stroke: #8c857b; fill: none; stroke-width: 2; }
+
+    /* Stages Grid on Home */
+    .stages-box, .backup-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .stages-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px;
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stage-tile {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .stage-tile-icon {
+      width: 38px; height: 38px; margin: 3px auto 6px; border-radius: 12px;
+      background: #fff; border: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stage-tile-icon svg { width: 22px; height: 22px; stroke: #1c1917; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+    .stage-tile-count { font-size: 17px; font-weight: 800; margin: 2px 0; }
+    .stage-tile-name { font-size: 11px; font-weight: 700; line-height: 1.2; }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .backup-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 14px;
     }
 
-    .chev {
-      width: 16px;
-      height: 16px;
-      stroke: #8c857b;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Views */
     .view { display: none; }
     .view.active { display: block; }
 
-    .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+    .top-actions-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
     }
-
-    .section-box h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-    }
-
-    .section-box p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-
-    /* Projects module */
-    .view-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .view-header h2 {
-      margin: 0;
-      font-size: 20px;
-    }
+    .view-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .view-header h2 { margin: 0; font-size: 20px; }
 
     .primary-btn {
-      border: none;
-      background: #1c1917;
-      color: #ffffff;
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: #1c1917; color: #fff;
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
     .secondary-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .danger-btn {
+      border: none; background: #991b1b; color: #fff;
+      padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      width: 32px; height: 32px; border-radius: 999px; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
     }
 
-    .empty-state {
+    .section-box, .form-card, .proj-item, .job-item, .cal-day {
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
     }
+    .section-box { padding: 16px; }
+    .form-card { padding: 14px; margin-bottom: 12px; display: none; }
+    .form-card.open { display: block; }
 
-    .list-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 12px; font-size: 14px; font-family: inherit; background: var(--bg); color: var(--text);
+    }
+    .form-group textarea { min-height: 64px; resize: vertical; }
+    .form-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .empty-state {
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius); padding: 24px 16px; text-align: center; color: var(--muted); font-size: 14px;
     }
 
     .proj-item {
-      background: var(--surface);
+      padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .proj-item-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .proj-item-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+    .proj-stats { text-align: center; flex-shrink: 0; }
+    .proj-pct { font-size: 13px; font-weight: 700; background: var(--card-blue); padding: 4px 9px; border-radius: 999px; display: inline-block; }
+    .proj-count-sm { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .job-item { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .job-item.done { opacity: 0.65; background: #f8f7f4; }
+    .job-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .job-sub { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .job-badge { font-size: 11px; color: var(--text); background: var(--bg); padding: 4px 8px; border-radius: 999px; font-weight: 700; }
+    .done-tag { font-size: 10px; background: var(--stage-done-bg); color: var(--stage-done-border); padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+
+    .done-accordion-btn {
+      width: 100%; margin-top: 12px; border: 1px solid var(--border); background: #f8f7f4;
+      border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 700; text-align: start; cursor: pointer;
+    }
+
+    /* 8 Stages inside Job Detail */
+    .stage-row {
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      cursor: pointer;
+      background: var(--stage-todo-bg);
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 6px;
     }
-
-    .proj-item:active { transform: scale(0.99); }
-
-    .proj-item-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .proj-item-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 4px 0 0;
-    }
-
-    .proj-stats {
-      text-align: center;
+    .stage-row.done { background: var(--stage-done-bg); border-color: var(--stage-done-border); }
+    .stage-row.current { background: var(--stage-cur-bg); border-color: var(--stage-cur-border); }
+    .stage-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stage-row-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+    .stage-icon-badge {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
+    .stage-icon-badge svg { width: 24px; height: 24px; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-    .proj-pct {
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--card-blue);
-      padding: 4px 9px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-
-    .proj-count-sm {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* Project Detail */
-    .detail-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    .detail-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 8px 10px;
-      background: var(--bg);
-      border-radius: 12px;
-    }
-
-    .detail-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .detail-link {
-      color: #2563eb;
-      text-decoration: none;
-      word-break: break-all;
-      font-weight: 600;
-    }
-
-    .progress-wrap {
-      margin-top: 14px;
-    }
-
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: #1c1917;
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-
-    .sub-section {
-      margin-top: 16px;
-    }
-
-    .job-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .job-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .job-badge {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    /* Form modal / sheet */
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .form-card.open { display: block; }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
+    .stage-indicator {
+      width: 34px; height: 34px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #f5f3ef; border: 1px solid var(--border); font-size: 14px; font-weight: 800; flex-shrink: 0;
       color: var(--text);
     }
+    .stage-row.done .stage-indicator { background: #dcf0e1; color: #2f7d47; border-color: #9ed0ad; }
+    .stage-row.current .stage-indicator { background: #ede6fb; color: #6d28d9; border-color: #c4b5fd; }
+    .stage-row.todo { border-color: #e2e0dc; color: #57534e; }
 
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--bg);
-      color: var(--text);
+    .ecg-svg { width: 26px; height: 16px; stroke: #6d28d9; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes ecgPulse { 0%,100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+    .stage-row.current .ecg-svg { animation: ecgPulse 1.25s ease-in-out infinite; }
+
+    .stage-workers-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.85);
+      color: var(--text); border-radius: 999px; padding: 4px 10px;
+      font-size: 11px; font-weight: 700; cursor: pointer; width: fit-content;
+    }
+    .stage-workers-panel { display: none; padding-top: 4px; }
+    .stage-workers-panel.open { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip-btn.active { background: #1c1917; color: #fff; border-color: #1c1917; }
+
+    /* Calendar */
+    .cal-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .cal-nav-btn {
+      border: 1px solid var(--border); background: var(--bg); width: 34px; height: 34px;
+      border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .cal-range-wrap { text-align: center; flex: 1; }
+    .cal-range { font-size: 14px; font-weight: 700; margin: 0; }
+    .cal-today-btn { border: none; background: transparent; color: var(--today-border); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .cal-week { display: flex; flex-direction: column; gap: 10px; }
+    .cal-day { padding: 12px 14px; }
+    .cal-day.weekend { background: var(--weekend-bg); }
+    .cal-day.today { background: var(--today-bg); border: 2px solid var(--today-border); }
+    .cal-day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .cal-day-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; flex-wrap: wrap; }
+    .cal-day-tag { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: var(--bg); color: var(--muted); }
+    .cal-day-tag.today-tag { background: var(--today-border); color: #fff; }
+    .cal-add-btn { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .cal-events { display: flex; flex-direction: column; gap: 6px; }
+    .cal-event { background: rgba(255,255,255,0.92); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cal-event-title { font-size: 13px; font-weight: 700; }
+    .cal-event-meta { font-size: 11px; color: var(--muted); }
+    .cal-del-btn { border: none; background: transparent; color: #991b1b; font-size: 16px; cursor: pointer; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(28,25,23,0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 140; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border-radius: 22px; padding: 18px; border: 1px solid var(--border);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
+
+    .role-picker { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .role-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); cursor: pointer;
+    }
+    .role-option.selected { border-color: #1c1917; background: #fff; }
+    .role-icon {
+      width: 30px; height: 30px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .role-icon svg { width: 17px; height: 17px; stroke: #1c1917; fill: none; stroke-width: 1.8; }
+
+    .worker-card-clean {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    }
+    .worker-main { display: flex; align-items: center; gap: 10px; }
+    .worker-name { font-size: 15px; font-weight: 700; margin: 0; }
+
+    .addr-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-ext-btn {
+      text-decoration: none; font-size: 12px; font-weight: 700; padding: 6px 12px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
     }
 
-    .form-group textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-h);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      z-index: 50;
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: flex; justify-content: center; z-index: 60;
     }
-
-    .nav-inner {
-      width: 100%;
-      max-width: 480px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-    }
-
+    .nav-inner { width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(5, 1fr); }
     .nav-item {
-      border: none;
-      background: transparent;
-      color: #8c857b;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; background: transparent; color: #8c857b;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
-
-    .nav-item svg {
-      width: 21px;
-      height: 21px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
+    .nav-item svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .nav-item.active { color: #1c1917; }
+
+    @media print {
+      .topbar, .bottom-nav, .back-btn, .no-print, .primary-btn, .secondary-btn, .backup-box { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .app { max-width: 100%; padding: 0; }
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="logo-w" aria-label="Whiteson Yogev">
-          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="#1c1917" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <div class="logo-w">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="#1c1917" stroke-width="2.1">
             <path d="M4 9l6.5 18L18 13l7.5 14L32 9"/>
           </svg>
         </div>
         <div class="brand-text">
           <h1><bdi>Whiteson Yogev</bdi></h1>
-          <p><bdi>Custom made Wood &amp; Iron craft</bdi></p>
+          <p><bdi>Custom made Wood &amp; Iron craft · v20</bdi></p>
         </div>
       </div>
-
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="ru">RU</button>
-        <button class="lang-btn active" data-lang="he">HE</button>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn active" data-lang="he">HE</button>
       </div>
     </header>
 
-    <!-- HOME VIEW -->
+    <!-- HOME -->
     <main id="view-home" class="view active">
       <div class="cards">
         <div class="card card-blue" data-open="projects">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            </div>
+            <div class="icon-box" style="color:#1d4ed8;"><svg viewBox="0 0 24 24" stroke="#1d4ed8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#dbeafe"/><path d="M8 13h8M8 16h5"/></svg></div>
             <div>
               <p class="card-title" data-i18n="projects">פרויקטים</p>
               <p class="card-sub" id="home-projects-sub">0 פרויקטים · 0 עבודות</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge" id="home-projects-badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><span class="badge" id="home-projects-badge">0</span><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
 
         <div class="card card-purple" data-open="calendar">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-            </div>
+            <div class="icon-box" style="color:#6d28d9;"><svg viewBox="0 0 24 24" stroke="#6d28d9"><rect x="3" y="5" width="18" height="16" rx="3" fill="#ede9fe"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17h3"/></svg></div>
             <div>
               <p class="card-title" data-i18n="weekly">לוח שבועי</p>
-              <p class="card-sub" data-i18n="weekly_sub">תכנון שבועי של העבודות</p>
+              <p class="card-sub" id="home-calendar-sub">0 משימות השבוע</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><span class="badge" id="home-calendar-badge">0</span><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
 
         <div class="card card-amber" data-open="colors">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/><path d="M5 12h14"/><path d="M20 15s2 2.2 2 3.5a2 2 0 0 1-4 0c0-1.3 2-3.5 2-3.5z"/></svg>
-            </div>
+            <div class="icon-box" style="color:#b45309;"><svg viewBox="0 0 24 24" stroke="#b45309"><path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="#fef3c7"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div>
             <div>
               <p class="card-title" data-i18n="colors">ריכוז צבעים</p>
               <p class="card-sub" data-i18n="colors_sub">קודי צבע לפי פרויקטים ועבודות</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><span class="badge" id="home-colors-badge">0</span><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
 
         <div class="card card-green" data-open="addresses">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
+            <div class="icon-box" style="color:#15803d;"><svg viewBox="0 0 24 24" stroke="#15803d"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="#dcfce7"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></div>
             <div>
               <p class="card-title" data-i18n="addresses">כתובות</p>
               <p class="card-sub" data-i18n="addresses_sub">כתובות הגעה לפרויקטים</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
 
         <div class="card card-sand" data-open="workers">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
+            <div class="icon-box" style="color:#9a3412;"><svg viewBox="0 0 24 24" stroke="#9a3412"><circle cx="9" cy="8" r="3.5" fill="#ffedd5"/><path d="M3 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><circle cx="17" cy="9" r="2.5"/><path d="M15 20v-1a3.5 3.5 0 0 1 6 0v1"/></svg></div>
             <div>
               <p class="card-title" data-i18n="workers">עובדים</p>
               <p class="card-sub" data-i18n="workers_sub">צוות ותפקידים</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><span class="badge" id="home-workers-badge">0</span><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
 
-        <div class="card card-rose" data-open="reports">
+        <div class="card card-rose" data-open="archive">
           <div class="card-main">
-            <div class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
-            </div>
+            <div class="icon-box" style="color:#9f1239;"><svg viewBox="0 0 24 24" stroke="#9f1239"><rect x="3" y="4" width="18" height="4.5" rx="1.5" fill="#ffe4e6"/><path d="M5 8.5v9.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5"/><path d="M9.5 13h5"/></svg></div>
             <div>
-              <p class="card-title" data-i18n="reports">דיווחי עובדים</p>
-              <p class="card-sub" data-i18n="reports_sub">עדכונים יומיים לפי שלבים</p>
+              <p class="card-title" data-i18n="archive">ארכיון</p>
+              <p class="card-sub" data-i18n="archive_sub">פרויקטים שהסתיימו ושחזור</p>
             </div>
           </div>
-          <div class="card-meta">
-            <span class="badge">0</span>
-            <svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-          </div>
+          <div class="card-meta"><span class="badge" id="home-archive-badge">0</span><svg class="chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></div>
         </div>
+      </div>
+
+      <div class="stages-box">
+        <div class="stages-head">
+          <span data-i18n="stages_home_title">שלבי ייצור (עבודות פעילות)</span>
+          <span id="home-stage-filter-hint"></span>
+        </div>
+        <div id="home-stages-grid" class="stages-grid"></div>
+      </div>
+
+      <div class="backup-box no-print">
+        <div class="stages-head" style="margin-bottom:8px;">
+          <span>JSON / Dropbox</span>
+        </div>
+        <div class="backup-actions">
+          <button type="button" class="secondary-btn" id="btn-export-json">Export JSON</button>
+          <button type="button" class="secondary-btn" id="btn-import-json">Import JSON</button>
+        </div>
+        <input type="file" id="inp-import-json" accept="application/json,.json" style="display:none;" />
+        <div id="backup-status" class="backup-status"></div>
       </div>
     </main>
 
-    <!-- PROJECTS LIST VIEW -->
+    <!-- PROJECTS -->
     <section id="view-projects" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+      <div class="top-actions-row">
+        <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+        <button type="button" class="secondary-btn" data-open="archive" data-i18n="archive">ארכיון</button>
+      </div>
       <div class="view-header">
         <div>
           <h2 data-i18n="projects">פרויקטים</h2>
-          <span id="projects-count-label" style="font-size:12px;color:var(--muted);">0 פרויקטים</span>
+          <span id="projects-count-label" style="font-size:12px;color:var(--muted);"></span>
         </div>
-        <button class="primary-btn" id="btn-show-add-project" data-i18n="add_project">+ הוסף פרויקט</button>
+        <button type="button" class="primary-btn" id="btn-show-add-project" data-i18n="add_project">+ הוסף פרויקט</button>
       </div>
 
       <div id="add-project-form" class="form-card">
         <div class="form-group">
           <label for="inp-proj-name" data-i18n="proj_name_label">שם הפרויקט *</label>
-          <input type="text" id="inp-proj-name" required />
+          <input type="text" id="inp-proj-name" />
         </div>
         <div class="form-group">
           <label for="inp-proj-address" data-i18n="proj_address_label">כתובת</label>
           <input type="text" id="inp-proj-address" />
         </div>
         <div class="form-group">
+          <label for="inp-proj-dropbox">Dropbox URL</label>
+          <input type="url" id="inp-proj-dropbox" placeholder="https://www.dropbox.com/..." />
+        </div>
+        <div class="form-group">
           <label for="inp-proj-notes" data-i18n="proj_notes_label">הערות</label>
           <textarea id="inp-proj-notes"></textarea>
         </div>
-        <div class="form-group">
-          <label for="inp-proj-dropbox" data-i18n="proj_dropbox_label">קישור ל-Dropbox</label>
-          <input type="url" id="inp-proj-dropbox" placeholder="https://www.dropbox.com/..." dir="ltr" />
-        </div>
         <div class="form-actions">
-          <button class="primary-btn" id="btn-save-project" data-i18n="save">שמור</button>
-          <button class="secondary-btn" id="btn-cancel-project" data-i18n="cancel">ביטול</button>
+          <button type="button" class="primary-btn" id="btn-save-project" data-i18n="save">שמור</button>
+          <button type="button" class="secondary-btn" id="btn-cancel-project" data-i18n="cancel">ביטול</button>
         </div>
       </div>
 
       <div id="projects-list" class="list-stack"></div>
     </section>
 
-    <!-- PROJECT DETAIL VIEW -->
-    <section id="view-project-detail" class="view">
-      <button class="back-btn" id="btn-back-to-projects" data-i18n="back_projects">חזרה לפרויקטים</button>
-      <div class="section-box">
-        <h2 id="detail-proj-name"></h2>
-        <div class="detail-meta">
-          <div class="detail-row" id="detail-address-wrap">
-            <span class="detail-label" data-i18n="proj_address_label">כתובת</span>
-            <span id="detail-proj-address"></span>
-          </div>
-          <div class="detail-row" id="detail-notes-wrap">
-            <span class="detail-label" data-i18n="proj_notes_label">הערות</span>
-            <span id="detail-proj-notes"></span>
-          </div>
-          <div class="detail-row" id="detail-dropbox-wrap">
-            <span class="detail-label" data-i18n="proj_dropbox_label">קישור ל-Dropbox</span>
-            <a id="detail-proj-dropbox" class="detail-link" href="#" target="_blank" rel="noopener noreferrer"></a>
-          </div>
-        </div>
+    <!-- ARCHIVE -->
+    <section id="view-archive" class="view">
+      <div class="top-actions-row">
+        <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+        <button type="button" class="secondary-btn" data-open="projects" data-i18n="projects">פרויקטים</button>
+      </div>
+      <div class="view-header"><h2 data-i18n="archive">ארכיון</h2></div>
+      <div id="archive-list" class="list-stack"></div>
+    </section>
 
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span id="detail-jobs-count">0 עבודות</span>
-            <span id="detail-jobs-pct">0%</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="detail-progress-fill" style="width: 0%;"></div>
-          </div>
+    <!-- PROJECT DETAIL -->
+    <section id="view-project-detail" class="view">
+      <div class="top-actions-row">
+        <button type="button" class="back-btn" id="btn-back-to-projects">← <span data-i18n="back_step">חזור</span></button>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="icon-btn" id="btn-edit-current-project" title="Edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+          <button type="button" class="secondary-btn" id="btn-toggle-archive-project"></button>
         </div>
       </div>
 
-      <div class="sub-section">
+      <div style="padding:2px 2px 10px;border-bottom:1px solid var(--border);margin-bottom:12px;">
+        <h2 id="detail-proj-name" style="margin:0;font-size:22px;font-weight:800;"></h2>
+        <div id="detail-proj-dropbox-wrap" style="margin-top:8px;display:none;">
+          <a id="detail-proj-dropbox-link" class="nav-ext-btn" target="_blank" rel="noopener noreferrer">Dropbox</a>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
         <div class="view-header">
           <h2 style="font-size:17px;" data-i18n="jobs_list_title">עבודות בפרויקט</h2>
-          <button class="primary-btn" id="btn-show-add-job" data-i18n="add_job">+ הוסף עבודה</button>
+          <button type="button" class="primary-btn" id="btn-show-add-job" data-i18n="add_job">+ הוסף עבודה</button>
         </div>
 
         <div id="add-job-form" class="form-card">
           <div class="form-group">
             <label for="inp-job-name" data-i18n="job_name_label">שם העבודה *</label>
-            <input type="text" id="inp-job-name" required />
+            <input type="text" id="inp-job-name" placeholder="לדוגמה: מדרגות" />
+          </div>
+          <div class="form-group">
+            <label for="sel-job-lead" data-i18n="job_lead_label">אחראי</label>
+            <select id="sel-job-lead"></select>
+          </div>
+          <div class="form-group">
+            <label for="inp-job-created" data-i18n="job_created_label">תאריך יצירה</label>
+            <input type="date" id="inp-job-created" />
+          </div>
+          <div class="form-group">
+            <label for="inp-job-due" data-i18n="job_due_label">תאריך יעד</label>
+            <input type="date" id="inp-job-due" />
+          </div>
+          <div class="form-group">
+            <label for="sel-job-importance" data-i18n="job_importance_label">חשיבות העבודה</label>
+            <select id="sel-job-importance">
+              <option value="normal" data-i18n="importance_normal">רגילה</option>
+              <option value="high" data-i18n="importance_high">גבוהה</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sel-job-urgency" data-i18n="job_urgency_label">דחיפות העבודה</label>
+            <select id="sel-job-urgency">
+              <option value="normal" data-i18n="urgency_normal">רגילה</option>
+              <option value="urgent" data-i18n="urgency_urgent">דחוף</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inp-job-color" data-i18n="job_color">צבע / גימור</label>
+            <input type="text" id="inp-job-color" placeholder="RAL 7016" />
           </div>
           <div class="form-actions">
-            <button class="primary-btn" id="btn-save-job" data-i18n="save">שמור</button>
-            <button class="secondary-btn" id="btn-cancel-job" data-i18n="cancel">ביטול</button>
+            <button type="button" class="primary-btn" id="btn-save-job" data-i18n="save">שמור</button>
+            <button type="button" class="secondary-btn" id="btn-cancel-job" data-i18n="cancel">ביטול</button>
           </div>
         </div>
 
-        <div id="detail-jobs-list" class="list-stack"></div>
+        <div id="detail-jobs-active" class="list-stack"></div>
+        <button type="button" class="done-accordion-btn" id="btn-toggle-done-jobs" style="display:none;"></button>
+        <div id="detail-jobs-done" class="list-stack" style="display:none;margin-top:8px;"></div>
       </div>
     </section>
 
-    <!-- OTHER SUB VIEWS -->
+    <!-- JOB DETAIL -->
+    <section id="view-job-detail" class="view">
+      <div class="top-actions-row">
+        <button type="button" class="back-btn" id="btn-back-to-project">← <span data-i18n="back_step">חזור</span></button>
+        <button type="button" class="primary-btn" id="btn-save-job-draft" data-i18n="save">שמור</button>
+      </div>
+
+      <div style="padding:2px 2px 10px;border-bottom:1px solid var(--border);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 id="job-detail-title" style="margin:0;font-size:21px;font-weight:800;"></h2>
+        <span class="job-badge" id="job-detail-pct">0%</span>
+      </div>
+
+      <div class="section-box">
+        <h3 style="margin:0 0 10px;font-size:15px;" data-i18n="stages_title">שלבי ייצור</h3>
+        <div id="job-stages-list" class="list-stack"></div>
+        <div class="form-actions" style="justify-content:space-between;align-items:center;margin-top:14px;">
+          <span id="job-save-status" style="font-size:12px;color:var(--muted);"></span>
+          <button type="button" class="primary-btn" id="btn-save-job-draft-bottom" data-i18n="save">שמור</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
     <section id="view-calendar" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="nav_calendar">יומן</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
+      <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+      <div class="view-header">
+        <div>
+          <h2 data-i18n="weekly">לוח שבועי</h2>
+          <span id="cal-week-count" style="font-size:12px;color:var(--muted);"></span>
+        </div>
       </div>
+      <div class="cal-controls">
+        <button type="button" class="cal-nav-btn" id="btn-cal-prev">‹</button>
+        <div class="cal-range-wrap">
+          <p class="cal-range" id="cal-range-label"></p>
+          <button type="button" class="cal-today-btn" id="btn-cal-today" data-i18n="cal_today">היום</button>
+        </div>
+        <button type="button" class="cal-nav-btn" id="btn-cal-next">›</button>
+      </div>
+
+      <div id="add-cal-form" class="form-card">
+        <div class="form-group">
+          <label for="inp-cal-date" data-i18n="cal_date_label">תאריך</label>
+          <input type="date" id="inp-cal-date" />
+        </div>
+        <div class="form-group">
+          <label for="sel-cal-project" data-i18n="cal_select_project">בחר פרויקט</label>
+          <select id="sel-cal-project"></select>
+        </div>
+        <div class="form-group">
+          <label for="inp-cal-title" data-i18n="cal_title_label">משימה / אירוע *</label>
+          <input type="text" id="inp-cal-title" />
+        </div>
+        <div class="form-group">
+          <label for="inp-cal-note" data-i18n="cal_note_label">הערה</label>
+          <input type="text" id="inp-cal-note" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="primary-btn" id="btn-save-cal" data-i18n="save">שמור</button>
+          <button type="button" class="secondary-btn" id="btn-cancel-cal" data-i18n="cancel">ביטול</button>
+        </div>
+      </div>
+
+      <div id="cal-week-grid" class="cal-week"></div>
     </section>
 
+    <!-- COLORS -->
     <section id="view-colors" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="colors">ריכוז צבעים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
+      <div class="top-actions-row">
+        <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+        <button type="button" class="secondary-btn" onclick="window.print()" data-i18n="print_all">הדפס הכל</button>
       </div>
+      <div class="view-header"><h2 data-i18n="colors">ריכוז צבעים</h2></div>
+      <div id="colors-list" class="list-stack"></div>
     </section>
 
+    <!-- ADDRESSES -->
     <section id="view-addresses" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="addresses">כתובות</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
-      </div>
+      <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+      <div class="view-header"><h2 data-i18n="addresses">כתובות</h2></div>
+      <div id="addresses-list" class="list-stack"></div>
     </section>
 
+    <!-- WORKERS -->
     <section id="view-workers" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="workers">עובדים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
+      <button type="button" class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
+      <div class="view-header">
+        <div>
+          <h2 data-i18n="workers">עובדים</h2>
+          <span id="workers-count-label" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <button type="button" class="primary-btn" id="btn-show-add-worker" data-i18n="add_worker">+ הוסף עובד</button>
       </div>
-    </section>
-
-    <section id="view-reports" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="reports">דיווחי עובדים</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
-      </div>
-    </section>
-
-    <section id="view-backup" class="view">
-      <button class="back-btn" data-back="home" data-i18n="back">חזרה לראשי</button>
-      <div class="section-box">
-        <h2 data-i18n="nav_backup">גיבוי</h2>
-        <p data-i18n="ready_msg">הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.</p>
-      </div>
+      <div id="workers-list" class="list-stack"></div>
     </section>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Project Edit Modal -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 data-i18n="edit_project">עריכת פרויקט</h3>
+        <button type="button" class="cal-del-btn" id="btn-close-project-modal">×</button>
+      </div>
+      <div class="form-group">
+        <label for="edit-proj-name" data-i18n="proj_name_label">שם הפרויקט *</label>
+        <input type="text" id="edit-proj-name" />
+      </div>
+      <div class="form-group">
+        <label for="edit-proj-address" data-i18n="proj_address_label">כתובת</label>
+        <input type="text" id="edit-proj-address" />
+      </div>
+      <div class="form-group">
+        <label for="edit-proj-dropbox">Dropbox URL</label>
+        <input type="url" id="edit-proj-dropbox" placeholder="https://www.dropbox.com/..." />
+      </div>
+      <div class="form-group">
+        <label for="edit-proj-notes" data-i18n="proj_notes_label">הערות</label>
+        <textarea id="edit-proj-notes"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="primary-btn" id="btn-save-edit-project" data-i18n="save">שמור</button>
+        <button type="button" class="secondary-btn" id="btn-cancel-edit-project" data-i18n="cancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job Quick-Edit Modal -->
+  <div id="job-quick-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 data-i18n="edit_job_quick">עריכה מהירה</h3>
+        <button type="button" class="cal-del-btn" id="btn-close-job-quick">×</button>
+      </div>
+      <div class="form-group">
+        <label for="quick-job-name" data-i18n="job_name_label">שם העבודה *</label>
+        <input type="text" id="quick-job-name" />
+      </div>
+      <div class="form-group">
+        <label for="quick-job-lead" data-i18n="job_lead_label">אחראי</label>
+        <select id="quick-job-lead"></select>
+      </div>
+      <div class="form-group">
+        <label for="quick-job-created" data-i18n="job_created_label">תאריך יצירה</label>
+        <input type="date" id="quick-job-created" />
+      </div>
+      <div class="form-group">
+        <label for="quick-job-due" data-i18n="job_due_label">תאריך יעד</label>
+        <input type="date" id="quick-job-due" />
+      </div>
+      <div class="form-group">
+        <label for="quick-job-importance" data-i18n="job_importance_label">חשיבות העבודה</label>
+        <select id="quick-job-importance">
+          <option value="normal" data-i18n="importance_normal">רגילה</option>
+          <option value="high" data-i18n="importance_high">גבוהה</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="quick-job-urgency" data-i18n="job_urgency_label">דחיפות העבודה</label>
+        <select id="quick-job-urgency">
+          <option value="normal" data-i18n="urgency_normal">רגילה</option>
+          <option value="urgent" data-i18n="urgency_urgent">דחוף</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="quick-job-color" data-i18n="job_color">צבע / גימור</label>
+        <input type="text" id="quick-job-color" placeholder="RAL 7016" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="job_assignees">אחראים על העבודה</label>
+        <div id="quick-job-assignees" class="pill-row"></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="primary-btn" id="btn-save-job-quick" data-i18n="save">שמור</button>
+        <button type="button" class="secondary-btn" id="btn-cancel-job-quick" data-i18n="cancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worker Modal -->
+  <div id="worker-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 data-i18n="edit_worker_title">עריכת כרטיס עובד</h3>
+        <button type="button" class="cal-del-btn" id="btn-close-worker-modal">×</button>
+      </div>
+      <div class="form-group">
+        <label for="inp-worker-first" data-i18n="worker_first">שם פרטי *</label>
+        <input type="text" id="inp-worker-first" />
+      </div>
+      <div class="form-group">
+        <label for="inp-worker-last" data-i18n="worker_last">שם משפחה *</label>
+        <input type="text" id="inp-worker-last" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="worker_roles">תפקיד</label>
+        <div id="worker-roles-picker" class="role-picker"></div>
+      </div>
+      <div class="form-actions" style="justify-content:space-between;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="primary-btn" id="btn-save-worker" data-i18n="save">שמור</button>
+          <button type="button" class="secondary-btn" id="btn-cancel-worker" data-i18n="cancel">ביטול</button>
+        </div>
+        <button type="button" class="danger-btn" id="btn-delete-worker-modal" style="display:none;">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unsaved Guard Modal -->
+  <div id="unsaved-modal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head"><h3 data-i18n="unsaved_title">יש שינויים שלא נשמרו</h3></div>
+      <p style="margin:0 0 14px;font-size:14px;color:var(--muted);" data-i18n="unsaved_msg">לשמור את השינויים לפני היציאה?</p>
+      <div class="form-actions">
+        <button type="button" class="primary-btn" id="btn-unsaved-save" data-i18n="save_changes">שמור שינויים</button>
+        <button type="button" class="danger-btn" id="btn-unsaved-discard" data-i18n="discard_changes">אל תשמור</button>
+        <button type="button" class="secondary-btn" id="btn-unsaved-cancel" data-i18n="cancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <div class="nav-inner">
-      <button class="nav-item active" data-open="home">
-        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span data-i18n="nav_home">ראשי</span>
-      </button>
-      <button class="nav-item" data-open="projects">
-        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <span data-i18n="nav_projects">פרויקטים</span>
-      </button>
-      <button class="nav-item" data-open="calendar">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <span data-i18n="nav_calendar">יומן</span>
-      </button>
-      <button class="nav-item" data-open="colors">
-        <svg viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/></svg>
-        <span data-i18n="nav_colors">ריכוז צבעים</span>
-      </button>
-      <button class="nav-item" data-open="backup">
-        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
-        <span data-i18n="nav_backup">גיבוי</span>
-      </button>
+      <button type="button" class="nav-item active" data-open="home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span data-i18n="nav_home">ראשי</span></button>
+      <button type="button" class="nav-item" data-open="projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="nav_projects">פרויקטים</span></button>
+      <button type="button" class="nav-item" data-open="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span data-i18n="nav_calendar">יומן</span></button>
+      <button type="button" class="nav-item" data-open="colors"><svg viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11z"/></svg><span data-i18n="nav_colors">ריכוז צבעים</span></button>
+      <button type="button" class="nav-item" data-open="addresses"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="addresses">כתובות</span></button>
     </div>
   </nav>
 
   <script>
     const STORAGE_KEY = "wy_projects_v1";
-    let currentLang = "he";
-    let currentProjectId = null;
+    const CAL_STORAGE_KEY = "wy_calendar_v1";
+    const WORKERS_STORAGE_KEY = "wy_workers_v1";
 
-    let projects = [];
-    try {
-      projects = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    } catch (e) {
-      projects = [];
-    }
+    const STAGES = [
+      { id: "measure", weight: 5, he: "מדידות", ru: "Замеры", en: "Measure", icon: '<path d="M3 16.5L16.5 3l4.5 4.5L7.5 21H3v-4.5z" fill="#e0f2fe"/><path d="M13 6.5l2 2M10 9.5l2 2M7 12.5l2 2" stroke="#0369a1"/>' },
+      { id: "design", weight: 10, he: "תכנון", ru: "Проектирование", en: "Design", icon: '<path d="M4 20h16M4 20V6l14 14H4z" fill="#ede9fe" stroke="#6d28d9"/><path d="M8 20v-4h4" stroke="#6d28d9"/>' },
+      { id: "materials", weight: 5, he: "הזמנת חומרים", ru: "Заказ материалов", en: "Materials", icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="#fef3c7" stroke="#b45309"/><path d="M4 7.5L12 12l8-4.5M12 12v9" stroke="#b45309"/>' },
+      { id: "production", weight: 35, he: "ייצור", ru: "Производство", en: "Production", icon: '<circle cx="12" cy="12" r="7" fill="#e2e8f0" stroke="#334155"/><circle cx="12" cy="12" r="2.8" fill="#fff" stroke="#334155"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="#334155"/>' },
+      { id: "painting", weight: 15, he: "צביעה", ru: "Покраска", en: "Painting", icon: '<rect x="4" y="5" width="12" height="5" rx="1.5" fill="#fce7f3" stroke="#be185d"/><path d="M16 7.5h2.5a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1-1.5 1.5H12v3" stroke="#be185d"/><rect x="10.5" y="16" width="3" height="5" rx="1" fill="#fce7f3" stroke="#be185d"/>' },
+      { id: "assembly", weight: 10, he: "הכנה והרכבה", ru: "Подготовка и сборка", en: "Assembly", icon: '<path d="M14.7 6.3a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4l-9.2 9.2-3.5.5.5-3.5 9.2-9.2z" fill="#ffedd5" stroke="#c2410c"/><path d="M12.5 8.5l3 3" stroke="#c2410c"/>' },
+      { id: "installation", weight: 15, he: "התקנה", ru: "Монтаж", en: "Installation", icon: '<path d="M5 17v-4a7 7 0 0 1 14 0v4" fill="#dcfce7" stroke="#15803d"/><path d="M3 17h18" stroke="#15803d"/><path d="M12 6v4" stroke="#15803d"/>' },
+      { id: "touchup", weight: 5, he: "תיקוני צבע", ru: "Подкраска", en: "Touch-up", icon: '<path d="M17.5 3.5l3 3-9.5 9.5-4 1 1-4 9.5-9.5z" fill="#fef9c3" stroke="#a16207"/><path d="M4 20h16" stroke="#a16207"/>' }
+    ];
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-    }
+    const WORKER_ROLES = [
+      { id: "manager", he: "מנהל", ru: "Руководитель", en: "Manager", svg: '<path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/>' },
+      { id: "foreman", he: "מנהל עבודה", ru: "Прораб", en: "Foreman", svg: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 12l2 2 4-4"/>' },
+      { id: "worker", he: "עובד", ru: "Рабочий", en: "Worker", svg: '<path d="M5 15v-2a7 7 0 0 1 14 0v2"/><path d="M3 15h18"/>' },
+      { id: "engineer", he: "מהנדס", ru: "Инженер", en: "Engineer", svg: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13"/>' }
+    ];
 
     const dict = {
       he: {
-        dir: "rtl",
-        projects: "פרויקטים",
-        weekly: "לוח שבועי", weekly_sub: "תכנון שבועי של העבודות",
-        colors: "ריכוז צבעים", colors_sub: "קודי צבע לפי פרויקטים ועבודות",
-        addresses: "כתובות", addresses_sub: "כתובות הגעה לפרויקטים",
-        workers: "עובדים", workers_sub: "צוות ותפקידים",
-        reports: "דיווחי עובדים", reports_sub: "עדכונים יומיים לפי שלבים",
-        nav_home: "ראשי", nav_projects: "פרויקטים", nav_calendar: "יומן",
-        nav_colors: "ריכוז צבעים", nav_backup: "גיבוי",
-        back: "חזרה לראשי",
-        back_projects: "חזרה לפרויקטים",
-        ready_msg: "הבסיס מוכן. בשלב הבא נוסיף את התוכן של המסך הזה.",
-        add_project: "+ הוסף פרויקט",
-        proj_name_label: "שם הפרויקט *",
-        proj_address_label: "כתובת",
-        proj_notes_label: "הערות",
-        proj_dropbox_label: "קישור ל-Dropbox",
-        save: "שמור",
-        cancel: "ביטול",
-        empty_projects: "עדיין אין פרויקטים. לחץ על «הוסף פרויקט» כדי להתחיל.",
-        jobs_list_title: "עבודות בפרויקט",
-        add_job: "+ הוסף עבודה",
-        job_name_label: "שם העבודה *",
-        empty_jobs: "אין עדיין עבודות בפרויקט הזה.",
-        w_projects: "פרויקטים",
-        w_jobs: "עבודות"
+        dir: "rtl", projects: "פרויקטים", weekly: "לוח שבועי", colors: "ריכוז צבעים", colors_sub: "קודי צבע לפי פרויקטים ועבודות",
+        addresses: "כתובות", addresses_sub: "כתובות הגעה לפרויקטים", workers: "עובדים", workers_sub: "צוות ותפקידים",
+        archive: "ארכיון", archive_sub: "פרויקטים בארכיון ושחזור", nav_home: "ראשי", nav_projects: "פרויקטים",
+        nav_calendar: "יומן", nav_colors: "ריכוז צבעים", back: "חזרה לראשי", back_step: "חזור",
+        back_projects: "חזרה לפרויקטים", add_project: "+ הוסף פרויקט", add_worker: "+ הוסף עובד", proj_name_label: "שם הפרויקט *",
+        proj_address_label: "כתובת", proj_notes_label: "הערות", add_short: "הוסף",
+        save: "שמור", cancel: "ביטול", delete: "מחק", jobs_list_title: "עבודות בפרויקט", add_job: "+ הוסף עבודה",
+        job_name_label: "שם העבודה *", job_lead_label: "אחראי", job_lead_placeholder: "בחר אחראי", job_created_label: "תאריך יצירה", job_due_label: "תאריך יעד", job_importance_label: "חשיבות העבודה", importance_normal: "רגילה", importance_high: "גבוהה", job_color: "צבע / גימור", job_assignees: "אחראים על העבודה", job_urgency_label: "דחיפות העבודה", urgency_urgent: "דחוף", urgency_normal: "רגילה", workers_stage_label: "עובדים",
+        stages_title: "שלבי ייצור", stages_home_title: "שלבי ייצור (עבודות פעילות)",
+        to_archive: "העבר לארכיון", restore_project: "החזר לפעילים", mark_done: "הושלם", reopen_job: "החזר לעבודה",
+        done_label: "הושלם", edit_project: "עריכת פרויקט", edit_job_quick: "עריכה מהירה",
+        edit_worker_title: "עריכת כרטיס עובד", worker_first: "שם פרטי *", worker_last: "שם משפחה *", worker_roles: "תפקיד",
+        unsaved_title: "יש שינויים שלא נשמרו", unsaved_msg: "לשמור את השינויים לפני היציאה?",
+        save_changes: "שמור שינויים", discard_changes: "אל תשמור", print_all: "הדפס הכל",
+        confirm_delete: "למחוק? כן / לא", cal_today: "היום", cal_date_label: "תאריך",
+        cal_select_project: "בחר פרויקט", cal_title_label: "משימה / אירוע *", cal_note_label: "הערה",
+        w_projects: "פרויקטים", w_jobs: "עבודות", empty_projects: "אין פרויקטים פעילים.", empty_archive: "הארכיון ריק.",
+        empty_jobs: "אין עבודות בפרויקט.", days: ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"]
       },
       ru: {
-        dir: "ltr",
-        projects: "Проекты",
-        weekly: "Недельный план", weekly_sub: "Планирование работ на неделю",
-        colors: "Сводка красок", colors_sub: "Коды красок по проектам",
-        addresses: "Адреса", addresses_sub: "Адреса объектов",
-        workers: "Работники", workers_sub: "Команда и роли",
-        reports: "Отчёты", reports_sub: "Ежедневные обновления по этапам",
-        nav_home: "Главная", nav_projects: "Проекты", nav_calendar: "Календарь",
-        nav_colors: "Краски", nav_backup: "Бэкап",
-        back: "На главную",
-        back_projects: "К проектам",
-        ready_msg: "База готова. Следующим шагом наполним этот экран.",
-        add_project: "+ Добавить проект",
-        proj_name_label: "Название проекта *",
-        proj_address_label: "Адрес",
-        proj_notes_label: "Заметки",
-        proj_dropbox_label: "Ссылка на Dropbox",
-        save: "Сохранить",
-        cancel: "Отмена",
-        empty_projects: "Проектов пока нет. Нажми «Добавить проект», чтобы создать первый.",
-        jobs_list_title: "Работы в проекте",
-        add_job: "+ Добавить работу",
-        job_name_label: "Название работы *",
-        empty_jobs: "В этом проекте пока нет работ.",
-        w_projects: "проектов",
-        w_jobs: "работ"
+        dir: "ltr", projects: "Проекты", weekly: "Недельный план", colors: "Сводка красок", colors_sub: "Коды красок по проектам",
+        addresses: "Адреса", addresses_sub: "Адреса объектов", workers: "Сотрудники", workers_sub: "Команда и роли",
+        archive: "Архив", archive_sub: "Архивные проекты и возврат", nav_home: "Главная", nav_projects: "Проекты",
+        nav_calendar: "Календарь", nav_colors: "Краски", back: "На главную", back_step: "Назад",
+        back_projects: "К проектам", add_project: "+ Добавить проект", add_worker: "+ Добавить сотрудника", proj_name_label: "Название проекта *",
+        proj_address_label: "Адрес", proj_notes_label: "Заметки", add_short: "Добавить",
+        save: "Сохранить", cancel: "Отмена", delete: "Удалить", jobs_list_title: "Работы в проекте", add_job: "+ Добавить работу",
+        job_name_label: "Название работы *", job_lead_label: "Ответственный", job_lead_placeholder: "Выберите ответственного", job_created_label: "Дата создания", job_due_label: "Дата сдачи", job_importance_label: "Важность работы", importance_normal: "Обычная", importance_high: "Высокая", job_color: "Краска / покрытие", job_assignees: "Ответственные за работу", job_urgency_label: "Срочность работы", urgency_urgent: "Срочная", urgency_normal: "Обычная", workers_stage_label: "Рабочие",
+        stages_title: "Этапы производства", stages_home_title: "Этапы производства (активные работы)",
+        to_archive: "В архив", restore_project: "Вернуть из архива", mark_done: "Выполнено", reopen_job: "Вернуть в работу",
+        done_label: "Выполнено", edit_project: "Редактировать проект", edit_job_quick: "Быстрое редактирование",
+        edit_worker_title: "Карточка сотрудника", worker_first: "Имя *", worker_last: "Фамилия *", worker_roles: "Роль",
+        unsaved_title: "Есть несохранённые изменения", unsaved_msg: "Сохранить изменения перед выходом?",
+        save_changes: "Сохранить", discard_changes: "Не сохранять", print_all: "Печать всех",
+        confirm_delete: "Удалить? Да / Нет", cal_today: "Сегодня", cal_date_label: "Дата",
+        cal_select_project: "Выберите проект", cal_title_label: "Задача / событие *", cal_note_label: "Заметка",
+        w_projects: "проектов", w_jobs: "работ", empty_projects: "Активных проектов пока нет.", empty_archive: "Архив пуст.",
+        empty_jobs: "В проекте пока нет работ.", days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
       },
       en: {
-        dir: "ltr",
-        projects: "Projects",
-        weekly: "Weekly Plan", weekly_sub: "Weekly job scheduling",
-        colors: "Color Summary", colors_sub: "Paint codes by project",
-        addresses: "Addresses", addresses_sub: "Job site locations",
-        workers: "Workers", workers_sub: "Team and roles",
-        reports: "Worker Reports", reports_sub: "Daily stage updates",
-        nav_home: "Home", nav_projects: "Projects", nav_calendar: "Calendar",
-        nav_colors: "Colors", nav_backup: "Backup",
-        back: "Back to Home",
-        back_projects: "Back to Projects",
-        ready_msg: "Base is ready. Next we will build this screen.",
-        add_project: "+ Add Project",
-        proj_name_label: "Project Name *",
-        proj_address_label: "Address",
-        proj_notes_label: "Notes",
-        proj_dropbox_label: "Dropbox Link",
-        save: "Save",
-        cancel: "Cancel",
-        empty_projects: "No projects yet. Tap Add Project to start.",
-        jobs_list_title: "Jobs in Project",
-        add_job: "+ Add Job",
-        job_name_label: "Job Name *",
-        empty_jobs: "No jobs in this project yet.",
-        w_projects: "projects",
-        w_jobs: "jobs"
+        dir: "ltr", projects: "Projects", weekly: "Weekly Plan", colors: "Color Summary", colors_sub: "Paint codes by project",
+        addresses: "Addresses", addresses_sub: "Job site locations", workers: "Workers", workers_sub: "Team and roles",
+        archive: "Archive", archive_sub: "Archived projects & restore", nav_home: "Home", nav_projects: "Projects",
+        nav_calendar: "Calendar", nav_colors: "Colors", back: "Back to Home", back_step: "Back",
+        back_projects: "Back to Projects", add_project: "+ Add Project", add_worker: "+ Add Worker", proj_name_label: "Project Name *",
+        proj_address_label: "Address", proj_notes_label: "Notes", add_short: "Add",
+        save: "Save", cancel: "Cancel", delete: "Delete", jobs_list_title: "Jobs in Project", add_job: "+ Add Job",
+        job_name_label: "Job Name *", job_lead_label: "Lead / Assignee", job_lead_placeholder: "Select assignee", job_created_label: "Created Date", job_due_label: "Due Date", job_importance_label: "Job Importance", importance_normal: "Normal", importance_high: "High", job_color: "Color / Finish", job_assignees: "Job Assignees", job_urgency_label: "Job Urgency", urgency_urgent: "Urgent", urgency_normal: "Normal", workers_stage_label: "Workers",
+        stages_title: "Production Stages", stages_home_title: "Production stages (active)",
+        to_archive: "Move to Archive", restore_project: "Restore", mark_done: "Done", reopen_job: "Reopen",
+        done_label: "Done", edit_project: "Edit Project", edit_job_quick: "Quick Edit",
+        edit_worker_title: "Worker Card", worker_first: "First Name *", worker_last: "Last Name *", worker_roles: "Role",
+        unsaved_title: "Unsaved changes", unsaved_msg: "Save changes before leaving?",
+        save_changes: "Save changes", discard_changes: "Discard", print_all: "Print all",
+        confirm_delete: "Delete? Yes / No", cal_today: "Today", cal_date_label: "Date",
+        cal_select_project: "Select Project", cal_title_label: "Task / Event *", cal_note_label: "Note",
+        w_projects: "projects", w_jobs: "jobs", empty_projects: "No active projects.", empty_archive: "Archive is empty.",
+        empty_jobs: "No jobs yet.", days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
       }
     };
 
-    function getProjectProgress(proj) {
-      const jobs = proj.jobs || [];
-      if (jobs.length === 0) return 0;
-      const sum = jobs.reduce((acc, j) => acc + (Number(j.progress) || 0), 0);
-      return Math.round(sum / jobs.length);
+    let currentLang = "he";
+    let currentProjectId = null;
+    let currentJobId = null;
+    let jobDraft = null;
+    let jobDraftDirty = false;
+    let pendingExitAction = null;
+    let activeStageFilter = null;
+    let showDoneJobs = false;
+    let calWeekOffset = 0;
+    let editingWorkerId = null;
+    let selectedWorkerRoles = ["worker"];
+    let quickEditJobId = null;
+    let quickEditAssignees = [];
+
+    function safeId() {
+      return Date.now() + "-" + Math.random().toString(36).slice(2, 7);
     }
 
-    function updateCounters() {
-      const t = dict[currentLang];
-      const totalProjects = projects.length;
-      const totalJobs = projects.reduce((acc, p) => acc + ((p.jobs || []).length), 0);
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
-      document.getElementById("home-projects-badge").textContent = totalProjects;
-      document.getElementById("home-projects-sub").textContent =
-        `${totalProjects} ${t.w_projects} · ${totalJobs} ${t.w_jobs}`;
-      document.getElementById("projects-count-label").textContent =
-        `${totalProjects} ${t.w_projects} · ${totalJobs} ${t.w_jobs}`;
+    function isoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    }
+
+    function normalizeJob(j) {
+      const stages = {};
+      STAGES.forEach(s => {
+        const existing = (j.stages && j.stages[s.id]) || {};
+        stages[s.id] = {
+          done: Boolean(existing.done),
+          assignees: Array.isArray(existing.assignees) ? [...existing.assignees] : []
+        };
+      });
+      const currentStageIdx = typeof j.currentStageIdx === "number" ? j.currentStageIdx : 0;
+      const todayStr = isoDate(new Date());
+      return {
+        id: j.id || safeId(),
+        name: j.name || "",
+        leadId: j.leadId || (Array.isArray(j.assignees) && j.assignees[0]) || "",
+        createdAt: j.createdAt || todayStr,
+        dueDate: j.dueDate || "",
+        importance: j.importance === "high" ? "high" : "normal",
+        color: j.color || "",
+        assignees: Array.isArray(j.assignees) ? [...j.assignees] : [],
+        urgency: j.urgency === "urgent" ? "urgent" : "normal",
+        isDone: Boolean(j.isDone),
+        currentStageIdx: Math.min(Math.max(currentStageIdx, 0), STAGES.length - 1),
+        stages
+      };
+    }
+
+    let projects = loadJson(STORAGE_KEY, []).map(p => ({
+      id: p.id || safeId(),
+      name: p.name || "",
+      address: p.address || "",
+      dropbox: p.dropbox || "",
+      notes: p.notes || "",
+      archived: Boolean(p.archived),
+      jobs: (p.jobs || []).map(normalizeJob)
+    }));
+
+    let calEvents = loadJson(CAL_STORAGE_KEY, []);
+    let workers = loadJson(WORKERS_STORAGE_KEY, null);
+    if (!Array.isArray(workers)) {
+      workers = [{ id: "seed-mendez", firstName: "מנדס", lastName: "", roles: ["engineer"] }];
+    }
+
+    function persistAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(calEvents));
+        localStorage.setItem(WORKERS_STORAGE_KEY, JSON.stringify(workers));
+      } catch (e) {
+        const st = document.getElementById("backup-status");
+        if (st) st.textContent = "Storage error: " + e.message;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function formatShortName(w) {
+      const f = (w.firstName || "").trim();
+      const l = (w.lastName || "").trim();
+      return l ? `${f} ${l.charAt(0)}.` : f;
+    }
+
+    function getRoleObj(w) {
+      const roleId = (Array.isArray(w.roles) && w.roles[0]) || "worker";
+      return WORKER_ROLES.find(r => r.id === roleId) || WORKER_ROLES[2];
+    }
+
+    function calcJobProgress(job) {
+      if (job.isDone) return 100;
+      let sum = 0;
+      STAGES.forEach(s => {
+        if (job.stages && job.stages[s.id] && job.stages[s.id].done) sum += s.weight;
+      });
+      return Math.min(100, sum);
+    }
+
+    function calcProjectProgress(proj) {
+      const jobs = proj.jobs || [];
+      if (!jobs.length) return 0;
+      return Math.round(jobs.reduce((a, j) => a + calcJobProgress(j), 0) / jobs.length);
+    }
+
+    function shortDate(d) {
+      return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`;
+    }
+
+    function getCurrentWeekDates() {
+      const today = new Date(); today.setHours(0,0,0,0);
+      const start = new Date(today);
+      start.setDate(today.getDate() - today.getDay() + calWeekOffset * 7);
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        days.push(isoDate(d));
+      }
+      return { start, days };
+    }
+
+    function updateHomeCounters() {
+      const t = dict[currentLang];
+      const activeProjects = projects.filter(p => !p.archived);
+      const archivedProjects = projects.filter(p => p.archived);
+      const openJobsCount = activeProjects.reduce((acc, p) => acc + (p.jobs || []).filter(j => !j.isDone).length, 0);
+      const colorCount = projects.reduce((acc, p) => acc + (p.jobs || []).filter(j => (j.color || "").trim()).length, 0);
+      const { days } = getCurrentWeekDates();
+      const weekEventsCount = calEvents.filter(e => days.includes(e.date)).length;
+
+      document.getElementById("home-projects-badge").textContent = activeProjects.length;
+      document.getElementById("home-projects-sub").textContent = `${activeProjects.length} ${t.w_projects} · ${openJobsCount} ${t.w_jobs}`;
+      document.getElementById("home-calendar-badge").textContent = weekEventsCount;
+      document.getElementById("home-calendar-sub").textContent = `${weekEventsCount} / ${t.weekly}`;
+      document.getElementById("home-colors-badge").textContent = colorCount;
+      document.getElementById("home-workers-badge").textContent = workers.length;
+      document.getElementById("home-archive-badge").textContent = archivedProjects.length;
+      document.getElementById("projects-count-label").textContent = `${activeProjects.length} ${t.w_projects} · ${openJobsCount} ${t.w_jobs}`;
+      document.getElementById("workers-count-label").textContent = `${workers.length} ${t.workers}`;
+
+      const grid = document.getElementById("home-stages-grid");
+      grid.innerHTML = "";
+      STAGES.forEach((s, idx) => {
+        let count = 0;
+        activeProjects.forEach(p => {
+          (p.jobs || []).forEach(j => {
+            if (!j.isDone && j.currentStageIdx === idx) count += 1;
+          });
+        });
+        const tile = document.createElement("div");
+        tile.className = "stage-tile";
+        if (activeStageFilter === idx) tile.style.borderColor = "#7c3aed";
+        tile.innerHTML = `
+          <div class="stage-tile-icon"><svg viewBox="0 0 24 24">${s.icon}</svg></div>
+          <div class="stage-tile-count">${count}</div>
+          <div class="stage-tile-name">${escapeHtml(s[currentLang] || s.he)}</div>
+        `;
+        tile.addEventListener("click", () => {
+          activeStageFilter = activeStageFilter === idx ? null : idx;
+          updateHomeCounters();
+          openView("projects");
+        });
+        grid.appendChild(tile);
+      });
+      document.getElementById("home-stage-filter-hint").textContent =
+        activeStageFilter !== null ? `#${activeStageFilter + 1}` : "";
     }
 
     function renderProjects() {
-      updateCounters();
+      updateHomeCounters();
       const t = dict[currentLang];
       const list = document.getElementById("projects-list");
       list.innerHTML = "";
-
-      if (projects.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = t.empty_projects;
-        list.appendChild(empty);
+      const active = projects.filter(p => !p.archived);
+      if (!active.length) {
+        list.innerHTML = `<div class="empty-state">${escapeHtml(t.empty_projects)}</div>`;
         return;
       }
-
-      projects.forEach(p => {
-        const jobsCount = (p.jobs || []).length;
-        const pct = getProjectProgress(p);
-
-        const el = document.createElement("div");
-        el.className = "proj-item";
-        el.innerHTML = `
-          <div>
+      active.forEach(p => {
+        const jobs = p.jobs || [];
+        const filteredJobs = activeStageFilter !== null
+          ? jobs.filter(j => !j.isDone && j.currentStageIdx === activeStageFilter)
+          : jobs;
+        const pct = calcProjectProgress(p);
+        const item = document.createElement("div");
+        item.className = "proj-item";
+        item.innerHTML = `
+          <div style="flex:1;min-width:0;">
             <p class="proj-item-title">${escapeHtml(p.name)}</p>
-            ${p.address ? `<p class="proj-item-sub">${escapeHtml(p.address)}</p>` : ""}
           </div>
-          <div class="proj-stats">
-            <span class="proj-pct">${pct}%</span>
-            <span class="proj-count-sm">${jobsCount} ${t.w_jobs}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="proj-stats">
+              <span class="proj-pct">${pct}%</span>
+              <span class="proj-count-sm">${filteredJobs.length} ${t.w_jobs}</span>
+            </div>
+            <button type="button" class="icon-btn" data-edit-proj="${escapeHtml(p.id)}" title="Edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
           </div>
         `;
-        el.addEventListener("click", () => openProjectDetail(p.id));
-        list.appendChild(el);
+        item.addEventListener("click", (e) => {
+          if (e.target.closest("[data-edit-proj]")) return;
+          openProjectDetail(p.id);
+        });
+        list.appendChild(item);
       });
+      list.querySelectorAll("[data-edit-proj]").forEach(btn => {
+        btn.addEventListener("click", (e) => { e.stopPropagation(); openProjectEditModal(btn.dataset.editProj); });
+      });
+    }
+
+    function renderArchive() {
+      const t = dict[currentLang];
+      const list = document.getElementById("archive-list");
+      list.innerHTML = "";
+      const archived = projects.filter(p => p.archived);
+      if (!archived.length) {
+        list.innerHTML = `<div class="empty-state">${escapeHtml(t.empty_archive)}</div>`;
+        return;
+      }
+      archived.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "proj-item";
+        card.innerHTML = `
+          <div>
+            <p class="proj-item-title">${escapeHtml(p.name)}</p>
+            <p class="proj-item-sub">${(p.jobs || []).length} ${t.w_jobs}</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="secondary-btn" data-restore="${escapeHtml(p.id)}">${escapeHtml(t.restore_project)}</button>
+            <button type="button" class="danger-btn" data-del-proj="${escapeHtml(p.id)}">${escapeHtml(t.delete)}</button>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          openProjectDetail(p.id);
+        });
+        list.appendChild(card);
+      });
+      list.querySelectorAll("[data-restore]").forEach(b => b.addEventListener("click", () => {
+        const p = projects.find(x => x.id === b.dataset.restore);
+        if (p) { p.archived = false; persistAll(); renderArchive(); updateHomeCounters(); }
+      }));
+      list.querySelectorAll("[data-del-proj]").forEach(b => b.addEventListener("click", () => {
+        if (!confirm(dict[currentLang].confirm_delete)) return;
+        projects = projects.filter(x => x.id !== b.dataset.delProj);
+        persistAll(); renderArchive(); updateHomeCounters();
+      }));
     }
 
     function openProjectDetail(id) {
       currentProjectId = id;
+      showDoneJobs = false;
       renderProjectDetail();
       openView("project-detail");
     }
 
     function renderProjectDetail() {
       const t = dict[currentLang];
-      const proj = projects.find(p => p.id === currentProjectId);
-      if (!proj) {
-        openView("projects");
-        return;
-      }
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!p) { openView("projects"); return; }
 
-      document.getElementById("detail-proj-name").textContent = proj.name;
+      document.getElementById("detail-proj-name").textContent = p.name;
 
-      const addrWrap = document.getElementById("detail-address-wrap");
-      if (proj.address) {
-        addrWrap.style.display = "flex";
-        document.getElementById("detail-proj-address").textContent = proj.address;
-      } else {
-        addrWrap.style.display = "none";
-      }
-
-      const notesWrap = document.getElementById("detail-notes-wrap");
-      if (proj.notes) {
-        notesWrap.style.display = "flex";
-        document.getElementById("detail-proj-notes").textContent = proj.notes;
-      } else {
-        notesWrap.style.display = "none";
-      }
-
-      const dbWrap = document.getElementById("detail-dropbox-wrap");
-      if (proj.dropbox) {
-        dbWrap.style.display = "flex";
-        const link = document.getElementById("detail-proj-dropbox");
-        link.href = proj.dropbox;
-        link.textContent = proj.dropbox;
+      const dbWrap = document.getElementById("detail-proj-dropbox-wrap");
+      const dbLink = document.getElementById("detail-proj-dropbox-link");
+      if (p.dropbox && p.dropbox.trim()) {
+        dbLink.href = p.dropbox.trim();
+        dbWrap.style.display = "block";
       } else {
         dbWrap.style.display = "none";
       }
 
-      const jobs = proj.jobs || [];
-      const pct = getProjectProgress(proj);
-      document.getElementById("detail-jobs-count").textContent = `${jobs.length} ${t.w_jobs}`;
-      document.getElementById("detail-jobs-pct").textContent = `${pct}%`;
-      document.getElementById("detail-progress-fill").style.width = `${pct}%`;
+      const archBtn = document.getElementById("btn-toggle-archive-project");
+      archBtn.textContent = p.archived ? t.restore_project : t.to_archive;
 
-      const jobsList = document.getElementById("detail-jobs-list");
-      jobsList.innerHTML = "";
+      const jobs = p.jobs || [];
+      const activeJobs = jobs.filter(j => !j.isDone);
+      const doneJobs = jobs.filter(j => j.isDone);
 
-      if (jobs.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.textContent = t.empty_jobs;
-        jobsList.appendChild(empty);
-        return;
+      const activeBox = document.getElementById("detail-jobs-active");
+      activeBox.innerHTML = "";
+      if (!activeJobs.length) {
+        activeBox.innerHTML = `<div class="empty-state">${escapeHtml(t.empty_jobs)}</div>`;
+      } else {
+        activeJobs.forEach(j => activeBox.appendChild(createJobRow(j, false)));
       }
 
-      jobs.forEach(j => {
-        const item = document.createElement("div");
-        item.className = "job-item";
-        item.innerHTML = `
+      const accBtn = document.getElementById("btn-toggle-done-jobs");
+      const doneBox = document.getElementById("detail-jobs-done");
+      if (doneJobs.length) {
+        accBtn.style.display = "block";
+        accBtn.textContent = `${t.done_label} (${doneJobs.length}) ${showDoneJobs ? "▴" : "▾"}`;
+        doneBox.style.display = showDoneJobs ? "flex" : "none";
+        doneBox.innerHTML = "";
+        doneJobs.forEach(j => doneBox.appendChild(createJobRow(j, true)));
+      } else {
+        accBtn.style.display = "none";
+        doneBox.style.display = "none";
+      }
+    }
+
+    function populateLeadSelect(selectId, selectedId) {
+      const t = dict[currentLang];
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const opts = [`<option value="">${escapeHtml(t.job_lead_placeholder)}</option>`];
+      workers.forEach(w => {
+        const label = `${w.firstName || ""} ${w.lastName || ""}`.trim();
+        const selected = w.id === selectedId ? " selected" : "";
+        opts.push(`<option value="${escapeHtml(w.id)}"${selected}>${escapeHtml(label)}</option>`);
+      });
+      sel.innerHTML = opts.join("");
+    }
+
+    function createJobRow(j, isDone) {
+      const t = dict[currentLang];
+      const pct = calcJobProgress(j);
+      const stage = STAGES[j.currentStageIdx || 0];
+      const item = document.createElement("div");
+      item.className = "job-item" + (isDone ? " done" : "");
+      item.innerHTML = `
+        <div style="flex:1;min-width:0;">
           <p class="job-title">${escapeHtml(j.name)}</p>
-          <span class="job-badge">${Number(j.progress) || 0}%</span>
-        `;
-        jobsList.appendChild(item);
+          <div class="job-sub">
+            <span>${escapeHtml(stage[currentLang] || stage.he)}</span>
+            ${isDone ? `<span class="done-tag">${escapeHtml(t.done_label)}</span>` : ""}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="job-badge">${pct}%</span>
+          <button type="button" class="icon-btn" data-quick-job="${escapeHtml(j.id)}" title="Quick edit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+        </div>
+      `;
+      item.addEventListener("click", (e) => {
+        if (e.target.closest("[data-quick-job]")) return;
+        openJobDetail(j.id);
+      });
+      item.querySelector("[data-quick-job]").addEventListener("click", (e) => {
+        e.stopPropagation();
+        openJobQuickModal(j.id);
+      });
+      return item;
+    }
+
+    function openJobQuickModal(jobId) {
+      const p = projects.find(x => x.id === currentProjectId);
+      const j = p && (p.jobs || []).find(x => x.id === jobId);
+      if (!j) return;
+      quickEditJobId = jobId;
+      quickEditAssignees = [...(j.assignees || [])];
+      const norm = normalizeJob(j);
+      document.getElementById("quick-job-name").value = norm.name || "";
+      populateLeadSelect("quick-job-lead", norm.leadId || "");
+      document.getElementById("quick-job-created").value = norm.createdAt || isoDate(new Date());
+      document.getElementById("quick-job-due").value = norm.dueDate || "";
+      document.getElementById("quick-job-importance").value = norm.importance === "high" ? "high" : "normal";
+      document.getElementById("quick-job-color").value = norm.color || "";
+      document.getElementById("quick-job-urgency").value = norm.urgency === "urgent" ? "urgent" : "normal";
+      renderAssigneeChips("quick-job-assignees", quickEditAssignees, () => {});
+      document.getElementById("job-quick-modal").classList.add("open");
+    }
+
+    function renderAssigneeChips(containerId, list, onChange) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = "";
+      workers.forEach(w => {
+        const active = list.includes(w.id);
+        const role = getRoleObj(w);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (active ? " active" : "");
+        btn.innerHTML = `${active ? "✓ " : ""}${escapeHtml(formatShortName(w))}`;
+        btn.title = role[currentLang] || role.he;
+        btn.addEventListener("click", () => {
+          const idx = list.indexOf(w.id);
+          if (idx >= 0) list.splice(idx, 1); else list.push(w.id);
+          renderAssigneeChips(containerId, list, onChange);
+          onChange();
+        });
+        box.appendChild(btn);
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function openJobDetail(jobId) {
+      const p = projects.find(x => x.id === currentProjectId);
+      const j = p && (p.jobs || []).find(x => x.id === jobId);
+      if (!j) return;
+      currentJobId = jobId;
+      jobDraft = JSON.parse(JSON.stringify(normalizeJob(j)));
+      jobDraftDirty = false;
+      const stEl = document.getElementById("job-save-status");
+      if (stEl) stEl.textContent = "";
+      renderJobDetail();
+      openView("job-detail");
+    }
+
+    function syncJobCompletionState(job) {
+      const allDone = STAGES.every(s => Boolean(job.stages && job.stages[s.id] && job.stages[s.id].done));
+      if (allDone) job.isDone = true;
+    }
+
+    function updateJobDetailHeaderOnly() {
+      if (!jobDraft) return;
+      const pct = calcJobProgress(jobDraft);
+      document.getElementById("job-detail-pct").textContent = `${pct}%`;
+    }
+
+    function renderJobDetail() {
+      if (!jobDraft) return;
+      const t = dict[currentLang];
+      const pct = calcJobProgress(jobDraft);
+      document.getElementById("job-detail-title").textContent = jobDraft.name;
+      document.getElementById("job-detail-pct").textContent = `${pct}%`;
+
+      const stagesBox = document.getElementById("job-stages-list");
+      stagesBox.innerHTML = "";
+      STAGES.forEach((s, idx) => {
+        const st = jobDraft.stages[s.id];
+        const isCurrent = !jobDraft.isDone && jobDraft.currentStageIdx === idx;
+        const isDone = st.done;
+        const row = document.createElement("div");
+        row.className = "stage-row" + (isDone ? " done" : (isCurrent ? " current" : " todo"));
+
+        const statusBadge = isDone
+          ? `<button type="button" class="stage-indicator" data-toggle-done="${s.id}" title="${escapeHtml(t.done_label)}" style="cursor:pointer;">✓</button>`
+          : (isCurrent
+            ? `<button type="button" class="stage-indicator" data-toggle-done="${s.id}" title="${escapeHtml(t.mark_done)}" style="cursor:pointer;"><svg class="ecg-svg" viewBox="0 0 32 16"><path d="M1 8h6l2.5-6 4 12 3-7 2.5 3H31"/></svg></button>`
+            : `<button type="button" class="stage-indicator" data-toggle-done="${s.id}" title="${escapeHtml(t.mark_done)}" style="cursor:pointer;background:transparent;border:none;"></button>`);
+
+        row.innerHTML = `
+          <div class="stage-row-top">
+            <div class="stage-row-left" data-set-cur="${idx}" style="cursor:pointer;flex:1;" title="${escapeHtml(s[currentLang] || s.he)}">
+              <span class="stage-icon-badge"><svg viewBox="0 0 24 24">${s.icon}</svg></span>
+              <div style="font-size:15px;font-weight:700;">${escapeHtml(s[currentLang] || s.he)}</div>
+            </div>
+            ${statusBadge}
+          </div>
+          <button type="button" class="stage-workers-toggle" data-toggle-workers="${s.id}">
+            <span>${escapeHtml(t.workers_stage_label)} (${st.assignees.length})</span>
+            <span>◄</span>
+          </button>
+          <div class="stage-workers-panel" data-stage-assignees="${s.id}"></div>
+        `;
+
+        const toggleBtn = row.querySelector(`[data-toggle-workers="${s.id}"]`);
+        const pillBox = row.querySelector(`[data-stage-assignees="${s.id}"]`);
+        function renderStagePills() {
+          pillBox.innerHTML = "";
+          workers.forEach(w => {
+            const assigned = st.assignees.includes(w.id);
+            const role = getRoleObj(w);
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className = "chip-btn" + (assigned ? " active" : "");
+            pill.innerHTML = `<svg style="width:12px;height:12px;stroke:currentColor;fill:none;vertical-align:-1px;" viewBox="0 0 24 24">${role.svg}</svg> ${escapeHtml(formatShortName(w))}`;
+            pill.addEventListener("click", () => {
+              if (assigned) st.assignees = st.assignees.filter(x => x !== w.id);
+              else st.assignees.push(w.id);
+              jobDraftDirty = true;
+              toggleBtn.firstElementChild.textContent = `${t.workers_stage_label} (${st.assignees.length})`;
+              renderStagePills();
+              updateJobDetailHeaderOnly();
+            });
+            pillBox.appendChild(pill);
+          });
+        }
+        toggleBtn.addEventListener("click", () => {
+          pillBox.classList.toggle("open");
+        });
+        renderStagePills();
+
+        row.querySelector(`[data-toggle-done="${s.id}"]`).addEventListener("click", () => {
+          st.done = !st.done;
+          if (!st.done) jobDraft.isDone = false;
+          syncJobCompletionState(jobDraft);
+          commitJobDraft();
+          renderJobDetail();
+        });
+        row.querySelector(`[data-set-cur="${idx}"]`).addEventListener("click", () => {
+          jobDraft.currentStageIdx = idx;
+          jobDraft.isDone = false;
+          for (let i = 0; i < idx; i++) {
+            jobDraft.stages[STAGES[i].id].done = true;
+          }
+          commitJobDraft();
+          renderJobDetail();
+        });
+
+        stagesBox.appendChild(row);
+      });
+    }
+
+    function commitJobDraft() {
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!p || !jobDraft) return;
+      const idx = (p.jobs || []).findIndex(x => x.id === currentJobId);
+      if (idx >= 0) p.jobs[idx] = JSON.parse(JSON.stringify(jobDraft));
+      jobDraftDirty = false;
+      persistAll();
+      updateHomeCounters();
+      renderProjectDetail();
+      const stEl = document.getElementById("job-save-status");
+      if (stEl) {
+        stEl.textContent = currentLang === "ru" ? "Сохранено" : (currentLang === "en" ? "Saved" : "נשמר");
+      }
+    }
+
+    function requestExitJobDetail(action) {
+      if (jobDraftDirty) {
+        pendingExitAction = action;
+        document.getElementById("unsaved-modal").classList.add("open");
+      } else {
+        action();
+      }
+    }
+
+    function renderCalendar() {
+      updateHomeCounters();
+      const t = dict[currentLang];
+      const todayIso = isoDate(new Date());
+      const { start, days } = getCurrentWeekDates();
+      const end = new Date(start); end.setDate(start.getDate() + 6);
+      document.getElementById("cal-range-label").textContent = `${shortDate(start)} – ${shortDate(end)}.${end.getFullYear()}`;
+      const weekCount = calEvents.filter(e => days.includes(e.date)).length;
+      document.getElementById("cal-week-count").textContent = `${weekCount} / ${t.weekly}`;
+
+      const grid = document.getElementById("cal-week-grid");
+      grid.innerHTML = "";
+      days.forEach((iso, i) => {
+        const d = new Date(iso + "T00:00:00");
+        const isToday = iso === todayIso;
+        const isWeekend = i === 5 || i === 6;
+        const evs = calEvents.filter(e => e.date === iso);
+        const card = document.createElement("div");
+        card.className = "cal-day" + (isWeekend ? " weekend" : "") + (isToday ? " today" : "");
+        card.innerHTML = `
+          <div class="cal-day-head">
+            <div class="cal-day-title">
+              <span>${escapeHtml(t.days[i])} · ${shortDate(d)}</span>
+              ${isToday ? `<span class="cal-day-tag today-tag">${escapeHtml(t.cal_today)}</span>` : ""}
+            </div>
+            <button type="button" class="cal-add-btn" data-cal-add="${iso}">+ ${escapeHtml(t.add_short)}</button>
+          </div>
+          <div class="cal-events">
+            ${evs.length ? evs.map(e => `
+              <div class="cal-event">
+                <div>
+                  <div class="cal-event-title">${escapeHtml(e.title)}</div>
+                  ${e.note ? `<div class="cal-event-meta">${escapeHtml(e.note)}</div>` : ""}
+                </div>
+                <button type="button" class="cal-del-btn" data-del-ev="${escapeHtml(e.id)}">×</button>
+              </div>
+            `).join("") : `<div class="cal-event-meta">—</div>`}
+          </div>
+        `;
+        card.querySelector("[data-cal-add]").addEventListener("click", () => {
+          document.getElementById("inp-cal-date").value = iso;
+          const sel = document.getElementById("sel-cal-project");
+          sel.innerHTML = projects.filter(p => !p.archived).map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+          document.getElementById("add-cal-form").classList.add("open");
+        });
+        card.querySelectorAll("[data-del-ev]").forEach(btn => btn.addEventListener("click", () => {
+          calEvents = calEvents.filter(x => x.id !== btn.dataset.delEv);
+          persistAll(); renderCalendar();
+        }));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderColors() {
+      const box = document.getElementById("colors-list");
+      box.innerHTML = "";
+      const sorted = [...projects].filter(p => !p.archived).sort((a,b) => a.name.localeCompare(b.name, currentLang));
+      sorted.forEach(p => {
+        const jobs = [...(p.jobs || [])].filter(j => (j.color || "").trim()).sort((a,b) => a.name.localeCompare(b.name, currentLang));
+        if (!jobs.length) return;
+        const card = document.createElement("div");
+        card.className = "section-box";
+        card.innerHTML = `<h3 style="margin:0 0 8px;font-size:16px;">${escapeHtml(p.name)}</h3>` +
+          jobs.map(j => `<div style="padding:4px 0;font-size:13px;">${escapeHtml(j.name)} — <strong>${escapeHtml(j.color)}</strong></div>`).join("");
+        box.appendChild(card);
+      });
+      if (!box.innerHTML) box.innerHTML = `<div class="empty-state">—</div>`;
+    }
+
+    function renderAddresses() {
+      const box = document.getElementById("addresses-list");
+      box.innerHTML = "";
+      const sorted = [...projects].filter(p => !p.archived && (p.address || "").trim()).sort((a,b) => a.name.localeCompare(b.name, currentLang));
+      if (!sorted.length) { box.innerHTML = `<div class="empty-state">—</div>`; return; }
+      sorted.forEach(p => {
+        const q = encodeURIComponent(p.address);
+        const card = document.createElement("div");
+        card.className = "addr-card";
+        card.innerHTML = `
+          <strong>${escapeHtml(p.name)}</strong>
+          <span style="font-size:13px;color:var(--muted);">${escapeHtml(p.address)}</span>
+          <div class="nav-links">
+            <a class="nav-ext-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${q}">Google Maps</a>
+            <a class="nav-ext-btn" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?q=${q}&navigate=yes">Waze</a>
+          </div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function renderWorkers() {
+      updateHomeCounters();
+      const box = document.getElementById("workers-list");
+      box.innerHTML = "";
+      workers.forEach(w => {
+        const role = getRoleObj(w);
+        const card = document.createElement("div");
+        card.className = "worker-card-clean";
+        card.innerHTML = `
+          <div class="worker-main">
+            <span class="role-icon"><svg viewBox="0 0 24 24">${role.svg}</svg></span>
+            <p class="worker-name">${escapeHtml(w.firstName)} ${escapeHtml(w.lastName)}</p>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="icon-btn" data-edit-w="${escapeHtml(w.id)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>
+            <button type="button" class="cal-del-btn" data-del-w="${escapeHtml(w.id)}">×</button>
+          </div>
+        `;
+        card.querySelector("[data-edit-w]").addEventListener("click", (e) => { e.stopPropagation(); openWorkerModal(w.id); });
+        card.querySelector("[data-del-w]").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!confirm(dict[currentLang].confirm_delete)) return;
+          workers = workers.filter(x => x.id !== w.id);
+          persistAll(); renderWorkers();
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function renderWorkerRolePicker() {
+      const picker = document.getElementById("worker-roles-picker");
+      picker.innerHTML = "";
+      WORKER_ROLES.forEach(r => {
+        const sel = selectedWorkerRoles.includes(r.id);
+        const row = document.createElement("div");
+        row.className = "role-option" + (sel ? " selected" : "");
+        row.innerHTML = `<span style="display:flex;align-items:center;gap:8px;"><span class="role-icon"><svg viewBox="0 0 24 24">${r.svg}</svg></span><strong>${escapeHtml(r[currentLang] || r.he)}</strong></span><input type="checkbox" ${sel ? "checked" : ""}/>`;
+        row.addEventListener("click", () => {
+          if (selectedWorkerRoles.includes(r.id)) selectedWorkerRoles = selectedWorkerRoles.filter(x => x !== r.id);
+          else selectedWorkerRoles.push(r.id);
+          renderWorkerRolePicker();
+        });
+        picker.appendChild(row);
+      });
+    }
+
+    function openWorkerModal(id) {
+      editingWorkerId = id;
+      const w = workers.find(x => x.id === id);
+      document.getElementById("inp-worker-first").value = w ? w.firstName : "";
+      document.getElementById("inp-worker-last").value = w ? w.lastName : "";
+      selectedWorkerRoles = w && Array.isArray(w.roles) && w.roles.length ? [...w.roles] : ["worker"];
+      document.getElementById("btn-delete-worker-modal").style.display = id ? "inline-flex" : "none";
+      renderWorkerRolePicker();
+      document.getElementById("worker-modal").classList.add("open");
+    }
+
+    function openProjectEditModal(id) {
+      currentProjectId = id;
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("edit-proj-name").value = p.name || "";
+      document.getElementById("edit-proj-address").value = p.address || "";
+      document.getElementById("edit-proj-dropbox").value = p.dropbox || "";
+      document.getElementById("edit-proj-notes").value = p.notes || "";
+      document.getElementById("project-modal").classList.add("open");
+    }
+
+    function openView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + name);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.open === name));
+      if (name === "projects") renderProjects();
+      if (name === "archive") renderArchive();
+      if (name === "calendar") renderCalendar();
+      if (name === "colors") renderColors();
+      if (name === "addresses") renderAddresses();
+      if (name === "workers") renderWorkers();
+      try { window.scrollTo({ top: 0, behavior: "instant" }); } catch { window.scrollTo(0, 0); }
     }
 
     function setLang(lang) {
@@ -1057,110 +1641,248 @@
       const t = dict[currentLang];
       document.documentElement.lang = currentLang;
       document.documentElement.dir = t.dir;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (t[key]) el.textContent = t[key];
-      });
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-      renderProjects();
-      if (document.getElementById("view-project-detail").classList.contains("active")) {
-        renderProjectDetail();
-      }
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
+      updateHomeCounters();
+      if (document.getElementById("view-projects").classList.contains("active")) renderProjects();
+      if (document.getElementById("view-archive").classList.contains("active")) renderArchive();
+      if (document.getElementById("view-project-detail").classList.contains("active")) renderProjectDetail();
+      if (document.getElementById("view-job-detail").classList.contains("active")) renderJobDetail();
+      if (document.getElementById("view-calendar").classList.contains("active")) renderCalendar();
+      if (document.getElementById("view-colors").classList.contains("active")) renderColors();
+      if (document.getElementById("view-addresses").classList.contains("active")) renderAddresses();
+      if (document.getElementById("view-workers").classList.contains("active")) renderWorkers();
     }
 
-    function openView(name) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      const target = document.getElementById("view-" + name);
-      if (target) target.classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(btn => {
-        const isProjectsNav = btn.dataset.open === "projects" && name === "project-detail";
-        btn.classList.toggle("active", btn.dataset.open === name || isProjectsNav);
-      });
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+    // JSON Backup & Restore
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = { version: "v20", exportedAt: new Date().toISOString(), projects, calEvents, workers };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `whiteson-yogev-backup-${isoDate(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const st = document.getElementById("backup-status");
+      if (st) st.textContent = "JSON exported (" + isoDate(new Date()) + ")";
+    });
 
-    // Add Project form
-    const addProjectForm = document.getElementById("add-project-form");
-    document.getElementById("btn-show-add-project").addEventListener("click", () => {
-      addProjectForm.classList.toggle("open");
+    document.getElementById("btn-import-json").addEventListener("click", () => {
+      const inp = document.getElementById("inp-import-json");
+      inp.value = "";
+      inp.click();
     });
-    document.getElementById("btn-cancel-project").addEventListener("click", () => {
-      addProjectForm.classList.remove("open");
+
+    document.getElementById("inp-import-json").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          if (Array.isArray(data.projects)) {
+            projects = data.projects.map(p => ({
+              id: p.id || safeId(),
+              name: p.name || "",
+              address: p.address || "",
+              dropbox: p.dropbox || "",
+              notes: p.notes || "",
+              archived: Boolean(p.archived),
+              jobs: (p.jobs || []).map(normalizeJob)
+            }));
+          }
+          if (Array.isArray(data.calEvents)) calEvents = data.calEvents;
+          if (Array.isArray(data.workers)) workers = data.workers;
+          persistAll();
+          updateHomeCounters();
+          renderProjects();
+          renderCalendar();
+          const st = document.getElementById("backup-status");
+          if (st) st.textContent = "JSON imported OK";
+        } catch (err) {
+          const st = document.getElementById("backup-status");
+          if (st) st.textContent = "Invalid JSON: " + err.message;
+        }
+      };
+      reader.readAsText(file);
     });
+
+    // Events wiring
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => {
+      if (el.dataset.open === "projects") activeStageFilter = null;
+      openView(el.dataset.open);
+    }));
+    document.querySelectorAll("[data-back]").forEach(el => el.addEventListener("click", () => openView(el.dataset.back)));
+
+    document.getElementById("btn-show-add-project").addEventListener("click", () => document.getElementById("add-project-form").classList.toggle("open"));
+    document.getElementById("btn-cancel-project").addEventListener("click", () => document.getElementById("add-project-form").classList.remove("open"));
     document.getElementById("btn-save-project").addEventListener("click", () => {
       const name = document.getElementById("inp-proj-name").value.trim();
       if (!name) return;
-      const address = document.getElementById("inp-proj-address").value.trim();
-      const notes = document.getElementById("inp-proj-notes").value.trim();
-      const dropbox = document.getElementById("inp-proj-dropbox").value.trim();
-
       projects.push({
-        id: Date.now().toString(),
-        name,
-        address,
-        notes,
-        dropbox,
-        jobs: []
+        id: safeId(), name,
+        address: document.getElementById("inp-proj-address").value.trim(),
+        dropbox: document.getElementById("inp-proj-dropbox").value.trim(),
+        notes: document.getElementById("inp-proj-notes").value.trim(),
+        archived: false, jobs: []
       });
-      saveData();
-
-      document.getElementById("inp-proj-name").value = "";
-      document.getElementById("inp-proj-address").value = "";
-      document.getElementById("inp-proj-notes").value = "";
-      document.getElementById("inp-proj-dropbox").value = "";
-      addProjectForm.classList.remove("open");
+      persistAll();
+      ["inp-proj-name","inp-proj-address","inp-proj-dropbox","inp-proj-notes"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("add-project-form").classList.remove("open");
       renderProjects();
     });
 
-    // Add Job form
-    const addJobForm = document.getElementById("add-job-form");
+    document.getElementById("btn-edit-current-project").addEventListener("click", () => openProjectEditModal(currentProjectId));
+    document.getElementById("btn-close-project-modal").addEventListener("click", () => document.getElementById("project-modal").classList.remove("open"));
+    document.getElementById("btn-cancel-edit-project").addEventListener("click", () => document.getElementById("project-modal").classList.remove("open"));
+    document.getElementById("btn-save-edit-project").addEventListener("click", () => {
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!p) return;
+      p.name = document.getElementById("edit-proj-name").value.trim() || p.name;
+      p.address = document.getElementById("edit-proj-address").value.trim();
+      p.dropbox = document.getElementById("edit-proj-dropbox").value.trim();
+      p.notes = document.getElementById("edit-proj-notes").value.trim();
+      persistAll();
+      document.getElementById("project-modal").classList.remove("open");
+      renderProjectDetail();
+      updateHomeCounters();
+    });
+
+    document.getElementById("btn-toggle-archive-project").addEventListener("click", () => {
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!p) return;
+      p.archived = !p.archived;
+      persistAll();
+      updateHomeCounters();
+      openView(p.archived ? "archive" : "projects");
+    });
+
+    document.getElementById("btn-back-to-projects").addEventListener("click", () => openView("projects"));
     document.getElementById("btn-show-add-job").addEventListener("click", () => {
-      addJobForm.classList.toggle("open");
+      const form = document.getElementById("add-job-form");
+      form.classList.toggle("open");
+      if (form.classList.contains("open")) {
+        populateLeadSelect("sel-job-lead", "");
+        document.getElementById("inp-job-created").value = isoDate(new Date());
+        document.getElementById("inp-job-due").value = "";
+        document.getElementById("sel-job-importance").value = "normal";
+        document.getElementById("sel-job-urgency").value = "normal";
+        document.getElementById("inp-job-color").value = "";
+      }
     });
-    document.getElementById("btn-cancel-job").addEventListener("click", () => {
-      addJobForm.classList.remove("open");
-    });
+    document.getElementById("btn-cancel-job").addEventListener("click", () => document.getElementById("add-job-form").classList.remove("open"));
     document.getElementById("btn-save-job").addEventListener("click", () => {
       const name = document.getElementById("inp-job-name").value.trim();
-      if (!name) return;
-      const proj = projects.find(p => p.id === currentProjectId);
-      if (!proj) return;
-      proj.jobs = proj.jobs || [];
-      proj.jobs.push({
-        id: Date.now().toString(),
-        name,
-        progress: 0
-      });
-      saveData();
+      const p = projects.find(x => x.id === currentProjectId);
+      if (!name || !p) return;
+      const leadId = document.getElementById("sel-job-lead").value || "";
+      const createdAt = document.getElementById("inp-job-created").value || isoDate(new Date());
+      const dueDate = document.getElementById("inp-job-due").value || "";
+      const importance = document.getElementById("sel-job-importance").value === "high" ? "high" : "normal";
+      const urgency = document.getElementById("sel-job-urgency").value === "urgent" ? "urgent" : "normal";
+      const color = document.getElementById("inp-job-color").value.trim();
+      const assignees = leadId ? [leadId] : [];
+      p.jobs.push(normalizeJob({ id: safeId(), name, leadId, createdAt, dueDate, importance, urgency, color, assignees }));
+      persistAll();
       document.getElementById("inp-job-name").value = "";
-      addJobForm.classList.remove("open");
+      document.getElementById("inp-job-color").value = "";
+      document.getElementById("inp-job-due").value = "";
+      document.getElementById("add-job-form").classList.remove("open");
       renderProjectDetail();
-      renderProjects();
+      updateHomeCounters();
     });
 
-    document.getElementById("btn-back-to-projects").addEventListener("click", () => {
-      addJobForm.classList.remove("open");
-      openView("projects");
-      renderProjects();
+    document.getElementById("btn-toggle-done-jobs").addEventListener("click", () => { showDoneJobs = !showDoneJobs; renderProjectDetail(); });
+
+    document.getElementById("btn-save-job-quick").addEventListener("click", () => {
+      const p = projects.find(x => x.id === currentProjectId);
+      const j = p && p.jobs.find(x => x.id === quickEditJobId);
+      if (!j) return;
+      j.name = document.getElementById("quick-job-name").value.trim() || j.name;
+      j.leadId = document.getElementById("quick-job-lead").value || "";
+      j.createdAt = document.getElementById("quick-job-created").value || j.createdAt || isoDate(new Date());
+      j.dueDate = document.getElementById("quick-job-due").value || "";
+      j.importance = document.getElementById("quick-job-importance").value === "high" ? "high" : "normal";
+      j.color = document.getElementById("quick-job-color").value.trim();
+      j.assignees = [...quickEditAssignees];
+      j.urgency = document.getElementById("quick-job-urgency").value === "urgent" ? "urgent" : "normal";
+      persistAll();
+      document.getElementById("job-quick-modal").classList.remove("open");
+      renderProjectDetail();
+    });
+    document.getElementById("btn-cancel-job-quick").addEventListener("click", () => document.getElementById("job-quick-modal").classList.remove("open"));
+    document.getElementById("btn-close-job-quick").addEventListener("click", () => document.getElementById("job-quick-modal").classList.remove("open"));
+
+    document.getElementById("btn-back-to-project").addEventListener("click", () => requestExitJobDetail(() => openView("project-detail")));
+    document.getElementById("btn-save-job-draft").addEventListener("click", commitJobDraft);
+    document.getElementById("btn-save-job-draft-bottom").addEventListener("click", commitJobDraft);
+
+    document.getElementById("btn-unsaved-save").addEventListener("click", () => {
+      commitJobDraft();
+      document.getElementById("unsaved-modal").classList.remove("open");
+      if (pendingExitAction) pendingExitAction();
+      pendingExitAction = null;
+    });
+    document.getElementById("btn-unsaved-discard").addEventListener("click", () => {
+      jobDraftDirty = false;
+      document.getElementById("unsaved-modal").classList.remove("open");
+      if (pendingExitAction) pendingExitAction();
+      pendingExitAction = null;
+    });
+    document.getElementById("btn-unsaved-cancel").addEventListener("click", () => {
+      document.getElementById("unsaved-modal").classList.remove("open");
+      pendingExitAction = null;
     });
 
-    document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => setLang(btn.dataset.lang));
-    });
-    document.querySelectorAll("[data-open]").forEach(el => {
-      el.addEventListener("click", () => {
-        if (el.dataset.open === "projects") renderProjects();
-        openView(el.dataset.open);
+    document.getElementById("btn-cal-prev").addEventListener("click", () => { calWeekOffset -= 1; renderCalendar(); });
+    document.getElementById("btn-cal-next").addEventListener("click", () => { calWeekOffset += 1; renderCalendar(); });
+    document.getElementById("btn-cal-today").addEventListener("click", () => { calWeekOffset = 0; renderCalendar(); });
+    document.getElementById("btn-cancel-cal").addEventListener("click", () => document.getElementById("add-cal-form").classList.remove("open"));
+    document.getElementById("btn-save-cal").addEventListener("click", () => {
+      const date = document.getElementById("inp-cal-date").value;
+      const title = document.getElementById("inp-cal-title").value.trim();
+      if (!date || !title) return;
+      calEvents.push({
+        id: safeId(), date, title,
+        projectId: document.getElementById("sel-cal-project").value,
+        note: document.getElementById("inp-cal-note").value.trim()
       });
-    });
-    document.querySelectorAll("[data-back]").forEach(el => {
-      el.addEventListener("click", () => openView(el.dataset.back));
+      persistAll();
+      document.getElementById("inp-cal-title").value = "";
+      document.getElementById("inp-cal-note").value = "";
+      document.getElementById("add-cal-form").classList.remove("open");
+      renderCalendar();
     });
 
-    // Initial render
+    document.getElementById("btn-show-add-worker").addEventListener("click", () => openWorkerModal(null));
+    document.getElementById("btn-cancel-worker").addEventListener("click", () => document.getElementById("worker-modal").classList.remove("open"));
+    document.getElementById("btn-close-worker-modal").addEventListener("click", () => document.getElementById("worker-modal").classList.remove("open"));
+    document.getElementById("btn-delete-worker-modal").addEventListener("click", () => {
+      if (!editingWorkerId || !confirm(dict[currentLang].confirm_delete)) return;
+      workers = workers.filter(x => x.id !== editingWorkerId);
+      persistAll(); document.getElementById("worker-modal").classList.remove("open"); renderWorkers();
+    });
+    document.getElementById("btn-save-worker").addEventListener("click", () => {
+      const firstName = document.getElementById("inp-worker-first").value.trim();
+      const lastName = document.getElementById("inp-worker-last").value.trim();
+      if (!firstName) return;
+      const roles = selectedWorkerRoles.length ? [...selectedWorkerRoles] : ["worker"];
+      if (editingWorkerId) {
+        const w = workers.find(x => x.id === editingWorkerId);
+        if (w) { w.firstName = firstName; w.lastName = lastName; w.roles = roles; }
+      } else {
+        workers.push({ id: safeId(), firstName, lastName, roles });
+      }
+      persistAll(); document.getElementById("worker-modal").classList.remove("open"); renderWorkers();
+    });
+
+    updateHomeCounters();
     renderProjects();
+    renderCalendar();
   </script>
 </body>
 </html>
