@@ -2076,62 +2076,7 @@ openJobDetail(job.id);
     touchup: { bg: '#f0fdf4', color: '#16a34a' }
   };
 
-  if (typeof STAGES !== "undefined" && Array.isArray(STAGES)) {
-    STAGES.forEach(s => {
-      if (stageIcons[s.id]) {
-        s.icon = stageIcons[s.id];
-      }
-    });
-  }
 
-  function applyStageColors() {
-    if (typeof STAGES === "undefined") return;
-    document.querySelectorAll('.stage-tile').forEach((tile, idx) => {
-      const s = STAGES[idx];
-      if (!s || !stageTheme[s.id]) return;
-      tile.style.background = stageTheme[s.id].bg;
-      const svg = tile.querySelector('svg');
-      if (svg) {
-        svg.style.color = stageTheme[s.id].color;
-        svg.style.stroke = stageTheme[s.id].color;
-        svg.style.fill = 'none';
-        svg.style.strokeWidth = '2.2';
-        svg.style.strokeLinecap = 'round';
-        svg.style.strokeLinejoin = 'round';
-      }
-    });
-
-    document.querySelectorAll('.stage-icon-badge').forEach((badge, idx) => {
-      const s = STAGES[idx % STAGES.length];
-      if (!s || !stageTheme[s.id]) return;
-      badge.style.background = stageTheme[s.id].bg;
-      const svg = badge.querySelector('svg');
-      if (svg) {
-        svg.style.width = '22px';
-        svg.style.height = '22px';
-        svg.style.color = stageTheme[s.id].color;
-        svg.style.stroke = stageTheme[s.id].color;
-        svg.style.fill = 'none';
-        svg.style.strokeWidth = '2.2';
-        svg.style.strokeLinecap = 'round';
-        svg.style.strokeLinejoin = 'round';
-      }
-    });
-  }
-
-  if (typeof updateHomeCounters === "function") {
-    const origUpdate = updateHomeCounters;
-    updateHomeCounters = function() {
-      origUpdate.apply(this, arguments);
-      applyStageColors();
-    };
-    updateHomeCounters();
-  }
-
-  const observer = new MutationObserver(() => applyStageColors());
-  observer.observe(document.body, { childList: true, subtree: true });
-  applyStageColors();
-})();
 
   </script>
 </body>
