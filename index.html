@@ -399,18 +399,26 @@
       body { background: #fff; padding: 0; }
       .app { max-width: 100%; padding: 0; }
     }
-    /* Иконки этапов производства — стиль как у верхних карточек */
+    /* Иконки этапов производства — тёмный контур + мягкая заливка в тон карточки */
 .stage-tile svg,
 .stage-icon-badge svg {
   stroke: #1c1917 !important;
   color: #1c1917 !important;
-  fill: none !important;
   stroke-width: 2.2 !important;
+  fill-opacity: 0.28 !important;
 }
 .stage-icon-badge {
   background: #ffffff !important;
   border-radius: 10px !important;
 }
+.stage-tile:nth-child(1) svg { fill: #2563eb !important; } /* מדידות — синий */
+.stage-tile:nth-child(2) svg { fill: #7c3aed !important; } /* תכנון — фиолетовый */
+.stage-tile:nth-child(3) svg { fill: #ea580c !important; } /* הזמנת חומרים — оранжевый */
+.stage-tile:nth-child(4) svg { fill: #ca8a04 !important; } /* ייצור — жёлтый */
+.stage-tile:nth-child(5) svg { fill: #db2777 !important; } /* צביעה — розовый */
+.stage-tile:nth-child(6) svg { fill: #e11d48 !important; } /* הכנה והרכבה — красный */
+.stage-tile:nth-child(7) svg { fill: #059669 !important; } /* התקנה — зелёный */
+.stage-tile:nth-child(8) svg { fill: #16a34a !important; } /* תיקוני צבע — салатовый */
 
   </style>
 </head>
