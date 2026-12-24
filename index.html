@@ -2000,18 +2000,7 @@
               currentProjectId = proj.id;
 openJobDetail(job.id);
 
-              } else if (typeof openJobEditor === "function") {
-                openJobEditor(proj.id, job.id);
-              } else if (typeof openJobModal === "function") {
-                openJobModal(proj.id, job.id);
-              } else if (typeof editJob === "function") {
-                editJob(proj.id, job.id);
-              } else if (typeof openProjectDetail === "function") {
-                openProjectDetail(proj.id);
-              } else if (typeof renderProjectDetail === "function") {
-                if (typeof selectedProjectId !== "undefined") selectedProjectId = proj.id;
-                renderProjectDetail(proj.id);
-              }
+              
             });
             listEl.appendChild(row);
           });
