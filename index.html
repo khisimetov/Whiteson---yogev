@@ -1926,7 +1926,7 @@
       }
     }, true);
 
-    // Отдельное окно списка работ по выбранному этапу с главного экрана
+        // Отдельное окно списка работ по выбранному этапу с главного экрана (исправленное)
     (function initStageJobsModal() {
       const modal = document.createElement("div");
       modal.id = "stage-jobs-modal";
@@ -1950,12 +1950,19 @@
         if (e.target === modal) closeModal();
       });
 
-      function openStageJobsModal(stageIdx) {
+      function openStageJobsModal(stageIdx, tileEl) {
         const st = (typeof STAGES !== "undefined" && STAGES[stageIdx]) ? STAGES[stageIdx] : null;
         if (!st) return;
 
         const lang = (typeof currentLang !== "undefined") ? currentLang : "he";
-        const stName = st.name || (st.labels && st.labels[lang]) || st.id || "";
+        // Берём реальное название прямо с плитки (убирая цифры)
+        let stName = "";
+        if (tileEl) {
+          stName = (tileEl.textContent || "").replace(/[0-9()]/g, "").trim();
+        }
+        if (!stName) {
+          stName = (st.labels && st.labels[lang]) || st[lang] || st.label || st.name || st.title || "";
+        }
 
         const items = [];
         (typeof projects !== "undefined" ? projects : []).forEach((p) => {
@@ -1989,8 +1996,20 @@
             row.innerHTML = `<div style="font-size:15px;"><strong>${projName}</strong> — ${jobName}</div>`;
             row.addEventListener("click", () => {
               closeModal();
+              // Пробуем все стандартные способы открыть карточку работы
               if (typeof openJobDetail === "function") {
                 openJobDetail(proj.id, job.id);
+              } else if (typeof openJobEditor === "function") {
+                openJobEditor(proj.id, job.id);
+              } else if (typeof openJobModal === "function") {
+                openJobModal(proj.id, job.id);
+              } else if (typeof editJob === "function") {
+                editJob(proj.id, job.id);
+              } else if (typeof openProjectDetail === "function") {
+                openProjectDetail(proj.id);
+              } else if (typeof renderProjectDetail === "function") {
+                if (typeof selectedProjectId !== "undefined") selectedProjectId = proj.id;
+                renderProjectDetail(proj.id);
               }
             });
             listEl.appendChild(row);
@@ -2000,7 +2019,6 @@
         modal.style.display = "flex";
       }
 
-      // Перехватываем клик по плитке этапа на главном экране
       document.addEventListener("click", (e) => {
         const tile = e.target.closest(".stage-tile");
         if (!tile) return;
@@ -2010,7 +2028,7 @@
         if (stageIdx >= 0 && typeof STAGES !== "undefined" && stageIdx < STAGES.length) {
           e.preventDefault();
           e.stopPropagation();
-          openStageJobsModal(stageIdx);
+          openStageJobsModal(stageIdx, tile);
         }
       }, true);
     })();
