@@ -200,6 +200,16 @@
       width: 32px; height: 32px; border-radius: 999px; font-size: 14px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
+        button:active, .chip-btn:active, .stage-tile:active {
+      transform: scale(0.95);
+      transition: transform 0.08s ease;
+    }
+    .btn-saved-flash {
+      background: #15803d !important;
+      color: #fff !important;
+      transition: background 0.15s ease;
+    }
+
 
     .section-box, .form-card, .proj-item, .job-item, .cal-day {
       background: var(--surface);
@@ -1884,6 +1894,37 @@
     updateHomeCounters();
     renderProjects();
     renderCalendar();
+        // Лёгкий виброотклик на нажатие любой кнопки
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button, .card, .stage-tile")) {
+        if (navigator.vibrate) navigator.vibrate(15);
+      }
+    }, true);
+
+    // Временная зелёная галочка на кнопках "Сохранить"
+    function flashSaveBtn(btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn || btn.dataset.flashing) return;
+      btn.dataset.flashing = "1";
+      const orig = btn.textContent;
+      btn.classList.add("btn-saved-flash");
+      btn.textContent = currentLang === "ru" ? "✓ Сохранено" : (currentLang === "en" ? "✓ Saved" : "✓ נשמר");
+      setTimeout(() => {
+        btn.classList.remove("btn-saved-flash");
+        btn.textContent = orig;
+        delete btn.dataset.flashing;
+      }, 1500);
+    }
+
+    document.getElementById("btn-save-job-draft").addEventListener("click", () => {
+      flashSaveBtn("btn-save-job-draft");
+      flashSaveBtn("btn-save-job-draft-bottom");
+    });
+    document.getElementById("btn-save-job-draft-bottom").addEventListener("click", () => {
+      flashSaveBtn("btn-save-job-draft");
+      flashSaveBtn("btn-save-job-draft-bottom");
+    });
+
   </script>
 </body>
 </html>
