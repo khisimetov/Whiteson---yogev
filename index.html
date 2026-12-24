@@ -200,7 +200,8 @@
       width: 32px; height: 32px; border-radius: 999px; font-size: 14px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
-        button:active, .chip-btn:active, .stage-tile:active {
+            button:active, .chip-btn:active, .stage-tile:active, .stage-row-left:active, .job-item:active, .proj-item:active, .card:active, [data-set-cur]:active, [data-toggle-done]:active {
+
       transform: scale(0.95);
       transition: transform 0.08s ease;
     }
@@ -1894,16 +1895,15 @@
     updateHomeCounters();
     renderProjects();
     renderCalendar();
-        // Лёгкий виброотклик на нажатие любой кнопки
+            // Универсальный виброотклик для всех кнопок, этапов и карточек
     document.addEventListener("click", (e) => {
-      if (e.target.closest("button, .card, .stage-tile")) {
+      if (e.target.closest("button, .card, .stage-tile, .stage-row-left, .job-item, .proj-item, .chip-btn, [data-set-cur], [data-toggle-done]")) {
         if (navigator.vibrate) navigator.vibrate(15);
       }
     }, true);
 
-    // Временная зелёная галочка на кнопках "Сохранить"
-    function flashSaveBtn(btnId) {
-      const btn = document.getElementById(btnId);
+    // Универсальная зелёная галочка "✓ נשמר" для всех кнопок сохранения во всём приложении
+    function flashSaveBtnEl(btn) {
       if (!btn || btn.dataset.flashing) return;
       btn.dataset.flashing = "1";
       const orig = btn.textContent;
@@ -1916,14 +1916,16 @@
       }, 1500);
     }
 
-    document.getElementById("btn-save-job-draft").addEventListener("click", () => {
-      flashSaveBtn("btn-save-job-draft");
-      flashSaveBtn("btn-save-job-draft-bottom");
-    });
-    document.getElementById("btn-save-job-draft-bottom").addEventListener("click", () => {
-      flashSaveBtn("btn-save-job-draft");
-      flashSaveBtn("btn-save-job-draft-bottom");
-    });
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const txt = (btn.textContent || "").trim();
+      const id = btn.id || "";
+      if (id.startsWith("btn-save") || txt === "שמור" || txt === "Сохранить" || txt === "Save") {
+        flashSaveBtnEl(btn);
+      }
+    }, true);
+
 
   </script>
 </body>
