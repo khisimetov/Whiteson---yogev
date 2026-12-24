@@ -2034,15 +2034,15 @@ openJobDetail(job.id);
     touchup: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>'
   };
 
-  const stageBg = {
-    measure: '#eef6ff',
-    design: '#f5f0ff',
-    materials: '#fff7ed',
-    production: '#fefce8',
-    painting: '#fdf2f8',
-    assembly: '#fff1f2',
-    installation: '#ecfdf5',
-    touchup: '#f0fdf4'
+  const stageTheme = {
+    measure: { bg: '#eef6ff', color: '#2563eb' },
+    design: { bg: '#f5f0ff', color: '#7c3aed' },
+    materials: { bg: '#fff7ed', color: '#ea580c' },
+    production: { bg: '#fefce8', color: '#ca8a04' },
+    painting: { bg: '#fdf2f8', color: '#db2777' },
+    assembly: { bg: '#fff1f2', color: '#e11d48' },
+    installation: { bg: '#ecfdf5', color: '#059669' },
+    touchup: { bg: '#f0fdf4', color: '#16a34a' }
   };
 
   if (typeof STAGES !== "undefined" && Array.isArray(STAGES)) {
@@ -2053,18 +2053,28 @@ openJobDetail(job.id);
     });
   }
 
-  if (typeof updateHomeCounters === "function") {
-    updateHomeCounters();
-  }
-
-  const tiles = document.querySelectorAll('.stage-tile');
-  if (typeof STAGES !== "undefined" && tiles.length) {
-    tiles.forEach((tile, idx) => {
+  function applyStageColors() {
+    if (typeof STAGES === "undefined") return;
+    document.querySelectorAll('.stage-tile').forEach((tile, idx) => {
       const s = STAGES[idx];
-      if (s && stageBg[s.id]) {
-        tile.style.background = stageBg[s.id];
+      if (!s || !stageTheme[s.id]) return;
+      tile.style.background = stageTheme[s.id].bg;
+      const svg = tile.querySelector('svg');
+      if (svg) {
+        svg.style.color = stageTheme[s.id].color;
+        svg.style.stroke = stageTheme[s.id].color;
+        svg.style.strokeWidth = '2.2';
       }
     });
+  }
+
+  if (typeof updateHomeCounters === "function") {
+    const origUpdate = updateHomeCounters;
+    updateHomeCounters = function() {
+      origUpdate.apply(this, arguments);
+      applyStageColors();
+    };
+    updateHomeCounters();
   }
 })();
 
