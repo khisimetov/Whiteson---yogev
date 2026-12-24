@@ -1429,10 +1429,11 @@
         row.querySelector(`[data-set-cur="${idx}"]`).addEventListener("click", () => {
           jobDraft.currentStageIdx = idx;
           jobDraft.isDone = false;
-          for (let i = 0; i < idx; i++) {
-            jobDraft.stages[STAGES[i].id].done = true;
+                    for (let i = 0; i < STAGES.length; i++) {
+            jobDraft.stages[STAGES[i].id].done = i < idx;
           }
-          commitJobDraft();
+          jobDraftDirty = true;
+
           renderJobDetail();
         });
 
