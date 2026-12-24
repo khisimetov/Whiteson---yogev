@@ -1997,8 +1997,9 @@
             row.addEventListener("click", () => {
               closeModal();
               // Пробуем все стандартные способы открыть карточку работы
-              if (typeof openJobDetail === "function") {
-                openJobDetail(proj.id, job.id);
+              currentProjectId = proj.id;
+openJobDetail(job.id);
+
               } else if (typeof openJobEditor === "function") {
                 openJobEditor(proj.id, job.id);
               } else if (typeof openJobModal === "function") {
